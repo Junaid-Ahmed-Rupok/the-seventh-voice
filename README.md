@@ -2,7 +2,7 @@
 
 [![Title screen: two figures in a ruined, snowbound street](docs/title.jpg)](https://junaid-ahmed-rupok.github.io/the-seventh-voice/)
 
-A first-person war game with a story, played in the browser. Adolf Junaid, a mathematician from Dhaka in 2047, falls into 1942 knowing the one move that would break the Soviet Union. He is taken to Hitler, disbelieved, handed a rifle and sent to the front. Survive the battles. Then decide what to do with what you know.
+A first-person war game with a story, played in the browser. Adolf Junaid, a mathematician from Dhaka in 2047, falls into 1942 knowing the one move that would break the Soviet Union. He is handed a rifle on his first day, taken to Hitler, disbelieved, and sent to Stalingrad. Survive the battles. Then decide what to do with what you know.
 
 **Play it:** https://junaid-ahmed-rupok.github.io/the-seventh-voice/
 
@@ -31,7 +31,7 @@ Everything below is drawn live in the browser.
 | Tank | W S drive, A D turn, left mouse cannon, Space machine gun, right mouse sight |
 | Menu | Esc |
 
-In the story, click or press Space to go on, and use the number keys to choose.
+In the story, click or press Space to go on, and use the number keys to choose. Skip, or the Tab key, jumps to the next choice or battle.
 
 Battles save at checkpoints and the story saves at each chapter. If a battle is too hard, turn on easier fighting or skip it from the menu. Settings also include larger text and a calm camera with no shaking or flashes.
 

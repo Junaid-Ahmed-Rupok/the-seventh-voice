@@ -4,52 +4,43 @@
 const n=(...t)=>t.map(x=>({n:x})), s=(w,...t)=>t.map(x=>({s:w,t:x})), F=a=>a.flat(Infinity);
 const S={};
 S.prologue=F([
+{ch:0,title:'The Ridge',sub:'The Don, August 1942'},
 {cine:1},{bg:'title',mus:'war',cam:'in',d:.1},
-n("Stalingrad. Nearly two million people were killed, wounded or captured for this city.","I know how it ends. I was born fifty-six years after it.","They made me fight in it anyway."),
-{cine:0},{fx:'dim'},
-{ch:0,title:'The Question',sub:'Dhaka, 2047'},
+n("Stalingrad. Nearly two million people were killed, wounded or captured for this city.","I was born fifty-six years after it. I know how it ends."),
+s('emil',"You! No papers, no unit? Then you're ours. Take the rifle, Professor!"),
+{cine:0},
+{battle:'ridge'},
+{bg:'ridge',mus:'winter',cam:'drift'},
+{if:'kills',then:n("I counted. I can't not. {kills} of them, by me.")},
+s('emil',"First one's the worst. That's what they told me. It isn't true. Where did you even come from?")
+]);
+
+S.ch1=F([
+{ch:1,title:'The Question',sub:'Dhaka, 2047. Nine days earlier.'},
 {bg:'dhaka',mus:'rain',cam:'in'},
-n("Rain over Hatirjheel. Past two in the morning. Just me and the machine."),
-{look:[
- {x:.24,y:.47,l:'The Char Alo file',d:["In 2044 my model decided where the rescue boats would go. It left out one island. 312 people.","The inquiry cleared me. I never did."]},
- {x:.13,y:.2,l:'CHRONOS',d:["You ask it one thing: what if? It doesn't guess. It computes the world again, with one thing changed."]},
- {x:.36,y:.79,l:'Notebook',d:["যে দেশ আমায় জন্ম দিয়েছে, হায়, সে দেশের আজও জন্ম বাকি রয়।\n(The country that gave birth to me is itself still waiting to be born.)"]}
-],need:1,prompt:'Look around the lab'},
-s('shama',"You're still working?"),
-s('junaid',"একটা সমস্যার সমাধান না করে ঘুমাতে পারি না।\n(I can't sleep until a problem is solved.)"),
-{c:[{t:'"It\'s the old one. Char Alo."',set:{honest:1},r:F([s('shama',"Junaid. The inquiry said you were right."),s('junaid',"I was right. That's what's wrong with it.")])},
-    {t:'"Just calibration."',r:F([s('shama',"You hum when you work. You stop when you lie."),n("I had stopped humming.")])}]},
+n("I built a machine called CHRONOS. You ask it one thing: what if? My last model chose where the rescue boats would go. It left out one island, Char Alo. 312 people."),
+s('shama',"You're still working? You hum when you work, Junaid. You stop when you lie."),
 n("One recording of my grandfather survives. He chose my name. Nobody ever understood why."),
 {rec:'karim'},
 s('karim',"ওই আদল্ফ না রে। আরেকজন ছিল।\n(Not that Adolf. There was another one.)"),
 {fx:'power'},
 s('sys',"> WHAT IF I HAD CHOSEN DIFFERENTLY"),
-n("The screens fill with dates that are not mine."),
-{fx:'whiteout'}
-]);
-
-S.ch1=F([
-{ch:1,title:'The Price of a Prophet',sub:'Berlin, August 1942'},
+{fx:'whiteout'},
 {bg:'office',mus:'dread',cam:'in'},
-n("Eleven days in a cell. On the twelfth I tried to buy my life. I told them what would happen at Dieppe. Four days later, it happened."),
-s('veith',"Dr Konrad Veith. Please, don't stand like a prisoner. You had the day, the beaches, the number of tanks. How?"),
+{card:'Army headquarters, late August 1942'},
+s('veith',"Dr Konrad Veith. In that trench you told people what would happen at Dieppe. Nine days later, it happened. How?"),
 {c:[
  {t:'"I\'m a mathematician. I see patterns."',set:{veith:1},r:F([s('veith',"Patterns have error bars, Herr Junaid. You had none. That is memory.")])},
  {t:'"I read it in a history book."',set:{veith:2},r:F([s('veith',"Do you know, I almost believe you. You look at us the way one looks at a photograph.")])},
  {t:'Say nothing.',r:F([s('veith',"Good. The first honest answer I have had this week.")])}]},
-s('veith',"The first name on your papers. Is it a joke?"),
-s('junaid',"My grandfather's. Nobody ever understood it."),
-s('veith',"Somebody has heard about it. He would like to see the man it belongs to. Tonight."),
-{c:[
- {t:'"And if I refuse?"',r:F([s('veith',"Nobody has ever found out.")])},
- {t:'"Who?"',r:F([n("He straightens his tie. I have never seen a frightened man do anything so slowly.")])}]}
+s('veith',"And that first name. Somebody has heard about it. He would like to see the man it belongs to. Tonight.")
 ]);
 
 S.wolf=F([
 {ch:2,title:'The Forest',sub:'Near Vinnytsia, Ukraine, 02:00'},
 {cine:1},
 {bg:'wolf_yard',mus:'dread',cam:'push',d:.1},
-n("Fourteen hundred kilometres by air. A forest with no birds in it."),
+n("Six hundred kilometres by air. A forest with no birds in it."),
 s('veith',"Don't offer your hand. Don't correct him. Don't look at the left arm."),
 {bg:'wolf_hall',mus:'dread',cam:'push',d:.1},
 n("Forty-one steps. I count them, because it's the only thing in here that belongs to me."),
@@ -70,7 +61,7 @@ n("I look at the map. A million people are standing on it, in pins."),
 s('junaid',"You don't take it."),
 {fx:'boom'},
 n("The shadow on the wall doesn't move. The man in front of it does, a little, like something under a cloth."),
-s('hitler',"He has seen the war in a book. Give him a rifle. Let him see it from a trench."),
+s('hitler',"He has seen the war in a book, and one hill. Send him to the city. Let him see that."),
 s('hitler',"If he is a prophet, he will live."),
 n("I expected a monster. It was a tired man who wouldn't turn round, and everyone in the room was helping him."),
 {fx:'dim'},
@@ -78,11 +69,10 @@ n("I expected a monster. It was a tired man who wouldn't turn round, and everyon
 ]);
 
 S.ch2=F([
-{ch:3,title:'The Front',sub:'East of the Don, September 1942'},
+{ch:3,title:'The Train',sub:'East of the Don, September 1942'},
 {bg:'train',mus:'train',cam:'drift'},
-s('emil',"Emil Brandt. Radio. They say you're a professor. Of what?"),
-s('junaid',"Of being wrong very accurately."),
-s('emil',"Ha. You'll fit in."),
+s('emil',"They say you met him. What's he like?"),
+s('junaid',"Smaller than the fear of him."),
 n("Something orange is moving along the horizon. Emil turns his face to the wall. He has done this before."),
 {look:[
  {x:.46,y:.44,l:'Look out of the window',set:{looked:1},d:["A village. Sixteen chimneys, still standing. Nothing else is.","There's no fighting here. This was done afterwards, by people with time."]},
@@ -92,13 +82,8 @@ n("Something orange is moving along the horizon. Emil turns his face to the wall
  {t:'"Emil. Look at it."',if:'looked',set:{emil:1,emilsaw:1},r:F([s('emil',"They told us partisans."),s('junaid',"Do partisans live in all sixteen?")])},
  {t:'Draw the chimneys.',set:{drew:1},r:F([n("Sixteen lines and the date. Somebody should have the date.")])},
  {t:'Say nothing.',r:F([n("It feels like kindness. It is the same kind I showed at Char Alo.")])}]},
-{watch:'emil',intro:"One question about Emil Brandt. The answer is always true, and once I've read it, nothing I do can change it.",
- a:"BRANDT, EMIL. Signals. Missing, Stalingrad pocket, January 1943. No further record."},
-s('emil',"Take the rifle, Professor. They don't ask."),
-{battle:'ridge'},
-{bg:'ridge',mus:'winter',cam:'drift'},
-{if:'kills',then:n("I counted. I can't not. {kills} of them, by me.")},
-s('emil',"First one's the worst. That's what they told me. It isn't true.")
+{watch:'emil',intro:"The watch came through with me. It holds seven questions. One question about Emil Brandt. The answer is always true, and once I've read it, nothing I do can change it.",
+ a:"BRANDT, EMIL. Signals. Missing, Stalingrad pocket, January 1943. No further record."}
 ]);
 
 S.ch3=F([
@@ -166,13 +151,15 @@ s('veith',"You asked what happens next. Nobody asks that. Come, it's your work a
  {x:.4,y:.95,l:'A list on top',set:{list:1},d:["ORLOVA, VERA. Music teacher. Column nine.","Under her name, in another hand: one child, not hers."]}
 ],need:2,prompt:'Look at what you won'},
 {c:[
- {t:'"I didn\'t know."',r:F([s('veith',"Of course you did. You've been counting since September.")])},
+ {t:'"I didn\'t know."',r:F([s('veith',"Of course you did. You've been counting since August.")])},
  {t:'"Take her name off."',set:{vera:1},r:F([s('veith',"My dear Adolf. It isn't a list of names. It's a list of everyone.")])},
  {t:'Tear up the card.',set:{tore:1},r:F([n("It makes a very small sound. Veith opens a drawer and shows me the duplicate.")])}]},
 {fx:'dim'},
 {bg:'dhaka_dark',mus:'void',cam:'drift'},
 {card:'Dhaka, 2047'},
-n("No lights. No Hatirjheel. The country that was born in 1971 wasn't. I press play on the recorder."),
+n("No lights. No Hatirjheel. The country that was born in 1971 wasn't."),
+n("যে দেশ আমায় জন্ম দিয়েছে, হায়, সে দেশের আজও জন্ম বাকি রয়।\n(The country that gave birth to me is itself still waiting to be born.)"),
+n("I press play on the recorder."),
 {rec:'silence'},
 n("Nothing. There was never a boy in Barisal who lived long enough to be anyone's grandfather."),
 s('sys',"> END OF BRANCH. RETURN?"),
