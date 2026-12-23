@@ -14,7 +14,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 #stage::after{content:"";position:absolute;inset:auto 0 0;height:56%;background:linear-gradient(transparent,rgba(5,6,7,.55) 45%,rgba(5,6,7,.92));opacity:0;transition:opacity .6s;pointer-events:none;z-index:1}
 .talk #stage::after{opacity:1}
 #face{position:absolute;bottom:0;left:3vw;height:min(76vh,66vw);z-index:2;opacity:0;transform:translateX(-14px);transition:opacity .5s,transform .7s;pointer-events:none;display:flex}
-#face img{height:100%;filter:drop-shadow(0 0 40px rgba(0,0,0,.65));-webkit-mask-image:linear-gradient(#000 62%,transparent 97%);mask-image:linear-gradient(#000 62%,transparent 97%)}#face.on{opacity:1;transform:none}#face.r{left:auto;right:3vw}
+#face img{height:100%;filter:drop-shadow(0 0 40px rgba(0,0,0,.65));-webkit-mask-image:linear-gradient(#000 62%,transparent 97%),linear-gradient(90deg,transparent,#000 13% 87%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(#000 62%,transparent 97%),linear-gradient(90deg,transparent,#000 13% 87%,transparent);mask-composite:intersect}#face.on{opacity:1;transform:none}#face.r{left:auto;right:3vw}
 #box{position:absolute;z-index:3;left:50%;bottom:calc(var(--lb) + 4.5vh);transform:translateX(-50%);width:min(39em,88vw);min-height:5.4em;cursor:pointer}
 .withface #box{left:auto;right:6vw;transform:none;width:min(33em,58vw)}.withface.fr #box{right:auto;left:6vw}
 #who{font-size:.86em;font-weight:600;color:var(--ember);line-height:1.6}#who:empty{display:none}

@@ -7,8 +7,6 @@ def fin(h,name,to=-.03,dx=.22,k=1.):
     e=h.ec; light(h,k=k); cam((e[0]+dx,e[1]-1.25,e[2]+.015),(e[0]+.005,e[1]+.06,e[2]+to-.012),92,1.24,5.6); s=bpy.context.scene; s.render.filepath=OUT+'p_'+name+'.png'; t=time.time(); bpy.ops.render.render(write_still=True); print('RENDER',name,round(time.time()-t),flush=True)
 def lapelcoat(h,col,off=.018):
     f=fabric(col,700,.95,.35); h.garment(f,off,bottom=.8,sm=20)
-    for p in([(.10,.05),(.75,.02),(1.12,-.55),(.88,-.80),(.98,-1.0),(.12,-2.2),(.02,-2.2)],): 
-        for q in(p,[(-x,z) for x,z in p][::-1]): h.panel([(x*h.u,h.zt+z*h.u) for x,z in q],f,.011,.007,.0032,sub=2)
     return f
 def veith():
     h=Human('male',(0,0,1),50,fat=-.3,mods={'head/head-rectangular':.45,'nose/nose-hump-incr':.5,'cheek/l-cheek-bones-incr':.5,'eyes/l-eye-bag-incr':.35,'chin/chin-prominent-incr':.3},skincol=(.66,.46,.36),eye=(.12,.17,.2),seed=2)

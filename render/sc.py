@@ -143,8 +143,8 @@ def helmet(h,m,o=(0,.012,.006)):
     V=[c+(np.array(v)-c)*np.array([1.09,1.09,1.02]) for v in V]
     o=mkmesh('helm',np.array(V),F,m); s=o.modifiers.new('s','SOLIDIFY'); s.thickness=.002; s=o.modifiers.new('ss','SUBSURF'); s.render_levels=1; return o
 def fedora(h,m,band):
-    c=np.array([h.ec[0],h.ec[1]+.09,h.ec[2]+.055]); o=lathe((0,0,0),[(0,.105),(.04,.118),(.075,.115),(.092,.10),(.099,.05),(.103,.0),(.11,-.006),(.15,-.004),(.172,.006),(.173,.008),(.15,-.001),(.104,.004)],m,56); o.scale=(.90,1.08,.92); o.location=c-np.array([0,0,.012]); o.rotation_euler=(.06,0,0)
-    q=lathe((0,0,0),[(.1035,.0),(.1045,.002),(.1035,.034),(.101,.036)],band,56); q.scale=(.905,1.085,.92); q.location=c-np.array([0,0,.012]); q.rotation_euler=(.06,0,0)
+    c=np.array([h.ec[0],h.ec[1]+.09,h.ec[2]+.055]); o=lathe((0,0,0),[(0,.105),(.04,.118),(.075,.115),(.092,.10),(.099,.05),(.103,.0),(.11,-.006),(.15,-.004),(.172,.006),(.173,.008),(.15,-.001),(.104,.004)],m,56); o.scale=(.95,1.14,.92); o.location=c+np.array([0,0,.006]); o.rotation_euler=(.06,0,0)
+    q=lathe((0,0,0),[(.1035,.0),(.1045,.002),(.1035,.034),(.101,.036)],band,56); q.scale=(.955,1.145,.92); q.location=c+np.array([0,0,.006]); q.rotation_euler=(.06,0,0)
 def wrap(h,m,z=None,h_=.075,r=.075,turns=1,seed=0,front=.02,big=.016):
     # scarf: thick folded ring around the neck
     rg=np.random.default_rng(seed); nk=h.j['neck']; z=z or h.ec[2]-1.42*h.u; n=96;k=26;V=[];F=[]; ph=rg.random(5)*6.28
