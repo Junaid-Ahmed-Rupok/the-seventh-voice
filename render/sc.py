@@ -226,3 +226,9 @@ def collect(e):
         c.objects.link(o)
     z=tuple(e.location); e.location=(0,0,0); e.rotation_euler=(0,0,0); rec(e); return c,z
 def inst(c,l,rot,s=1): o=bpy.data.objects.new('i',None); o.instance_type='COLLECTION'; o.instance_collection=c; bpy.context.collection.objects.link(o); o.location=l; o.rotation_euler=(0,0,rot); o.scale=(s,)*3; return o
+
+def mapmat(file,x0,x1,z0,z1,ax='xy',rough=.85,mul=.75):
+    m,t,b=nt('map'); L=t.links.new; g=N(t,'ShaderNodeNewGeometry'); sp=N(t,'ShaderNodeSeparateXYZ'); L(g.outputs['Position'],sp.inputs[0]); cb=N(t,'ShaderNodeCombineXYZ')
+    for i,(o,a,c) in enumerate(((0,x0,x1),(1 if ax=='xy' else 2,z0,z1))):
+        r=N(t,'ShaderNodeMapRange'); r.inputs['From Min'].default_value=a; r.inputs['From Max'].default_value=c; L(sp.outputs[o],r.inputs[0]); L(r.outputs[0],cb.inputs[i])
+    im=N(t,'ShaderNodeTexImage'); im.image=bpy.data.images.load('/home/claude/work/map/'+file); im.extension='EXTEND'; L(cb.outputs[0],im.inputs['Vector']); mx=N(t,'ShaderNodeMix',data_type='RGBA',blend_type='MULTIPLY'); mx.inputs[0].default_value=1; mx.inputs[7].default_value=(mul,mul,mul,1); L(im.outputs[0],mx.inputs[6]); L(mx.outputs[2],b.inputs['Base Color']); b.inputs['Roughness'].default_value=rough; return m

@@ -10,12 +10,15 @@ About 45 minutes, four battles, three endings. Best on a laptop with a mouse and
 
 ## Screenshots
 
+Everything below is drawn live in the browser.
+
 | | |
 | --- | --- |
-| ![Burning tanks and bodies on the steppe at dusk](docs/ridge.jpg)<br>**The Ridge.** After the attack. | ![Firing a machine gun across the wire](docs/mg.jpg)<br>**The machine gun.** Short bursts, or the barrel overheats. |
-| ![A shell explodes in a ruined street](docs/street.jpg)<br>**The Street.** House to house in Stalingrad. | ![A Panzer IV in the snow, engaging enemy tanks](docs/tank.jpg)<br>**The Winter We Won.** Command a tank. |
-| ![Soldiers advancing over snow under a flare](docs/cauldron.jpg)<br>**The Cauldron.** The last stand. | ![A man seen from behind at a window, officers around a map table](docs/forest.jpg)<br>**The Forest.** The meeting. |
-| ![Vera Orlova in a candlelit cellar](docs/cellar.jpg)<br>**The cellar.** Vera, a piano and eleven working keys. | ![Junaid beside a lamplit war map](docs/bunker.jpg)<br>**The map.** The night he has to choose. |
+| ![A man seen from behind in front of a wall map, his shadow across the Eastern Front](docs/shadow.jpg)<br>**The Forest.** The meeting. | ![Officers around a map table, a man at the window](docs/forest.jpg)<br>**The map room.** |
+| ![Emil on a battlefield at dusk](docs/ridge.jpg)<br>**The Ridge.** After the attack. | ![Vera Orlova by candlelight in a cellar](docs/cellar.jpg)<br>**The cellar.** Vera and Misha. |
+| ![Soldiers in a railway compartment, villages burning outside](docs/train.jpg)<br>**The train.** East of the Don. | ![A column of prisoners walking through snow](docs/steppe.jpg)<br>**The end.** February 1943. |
+| ![Firing a machine gun at an attack](docs/mg.jpg)<br>**The machine gun.** | ![Street fighting in a ruined city](docs/street.jpg)<br>**The Street.** |
+| ![A Panzer IV in the snow](docs/tank.jpg)<br>**The Winter We Won.** Command a tank. | ![Dr Veith under a bunker lamp](docs/bunker.jpg)<br>**The bunker.** Dr Veith. |
 
 ## Controls
 
@@ -44,14 +47,15 @@ Then open http://localhost:8000. Opening `index.html` directly won't work, becau
 
 ## How it is made
 
-- Every location and character is a 3D model, path-traced in Blender Cycles by the scripts in `render/`.
-- `js/view.js` gives each picture depth, camera movement, snow, rain, smoke, fire and water in real time.
-- `js/sound.js` creates all music and sound in the browser. There are no audio files.
-- `js/story.js` holds the whole script. Edit the text there to change the story.
-- `js/war*.js` is the combat engine: soldiers, tanks, guns, explosions and the four battles, drawn live with three.js.
-- `js/play.js` holds the smaller hands-on scenes.
+- **Cutscenes are real-time 3D, not video files.** `js/film.js` is the film unit: sets, actors, camera moves, focus and lip movement. `js/film-scenes.js` says who stands where.
+- **Baked light.** Each room is modelled in Blender, and its light is path-traced once with Cycles and stored in a texture. Moving lamps, shadows and reflections are added live.
+- **Motion capture.** People walk, talk, listen and sit with captured movement, plus blinking and mouth shapes that follow the text.
+- **The lens.** `js/post.js` adds ambient occlusion, depth of field, bloom, a film tone curve, colour grading and grain.
+- **Battles.** `js/war*.js` is the combat engine: soldiers, tanks, guns, explosions and four battles, drawn with three.js.
+- **Sound.** `js/sound.js` creates all music and sound in the browser. There are no audio files.
+- **Script.** `js/story.js` holds the whole story. Edit the text there to change it.
 
-No build step, no server and no paid service.
+The tools that build the sets, people and maps are in `render/`. There is no server and no paid service. On a computer without WebGL 2, or with `?simple` added to the address, the game uses still pictures for the cutscenes.
 
 ## History
 
@@ -61,6 +65,8 @@ The Soviet Union won at Stalingrad. In this game, the winter in which it loses i
 
 - Story concept: Junaid Ahmed Rupok
 - [three.js](https://threejs.org) and [three-mesh-bvh](https://github.com/gkjohnson/three-mesh-bvh) (MIT)
+- People and motion capture: [Microsoft Rocketbox Avatar Library](https://github.com/microsoft/Microsoft-Rocketbox) (MIT, © 2020 Microsoft), with period uniforms, helmets and webbing added
+- Coastlines on the maps: Natural Earth (public domain), through [world-atlas](https://github.com/topojson/world-atlas)
 - Human base mesh: [MakeHuman / MPFB](https://github.com/makehumancommunity) (CC0)
 - Chronograph Watch, from [Khronos glTF Sample Assets](https://github.com/KhronosGroup/glTF-Sample-Assets) (CC BY 4.0), lighting and scale changed
 - Diffuse Transmission Teacup, from the same collection (CC0)

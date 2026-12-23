@@ -1,6 +1,6 @@
 /* Combat engine, part 1: materials, terrain, particles, debris, sound. */
 import * as T from './three.bundle.js';
-const A='assets/war/',tl=new T.TextureLoader(),gl=new T.GLTFLoader(),cache={};
+const A='assets/war/',tl=new T.TextureLoader(),gl=new T.GLTFLoader().setMeshoptDecoder(T.MeshoptDecoder),cache={};
 export const tex=(n,srgb,rep=true)=>cache['t'+n]||(cache['t'+n]=new Promise((ok,no)=>tl.load(A+n+'.webp',t=>{if(srgb)t.colorSpace=T.SRGBColorSpace;if(rep)t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;ok(t)},undefined,()=>{delete cache['t'+n];no(new Error('Could not load '+n))})));
 export const model=n=>cache['m'+n]||(cache['m'+n]=new Promise((ok,no)=>gl.load(A+n+'.glb',ok,undefined,()=>{delete cache['m'+n];no(new Error('Could not load '+n))})));
 export const V3=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),clamp=(x,a,b)=>x<a?a:x>b?b:x,lerp=(a,b,t)=>a+(b-a)*t,rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0];

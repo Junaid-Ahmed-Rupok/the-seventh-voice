@@ -69,7 +69,7 @@ View.fx=(k,v)=>{if('t'+k in fx)fx['t'+k]=v;else fx[k]=v};View.push=v=>tpush=v;Vi
 View.project=function(x,y){const A=16/9,S=innerWidth/innerHeight,z=1.07+push*.2;let a=(x-.5)*z,b=(y-.5)*z;if(S>A)b*=S/A;else a*=A/S;return[(a+.5)*innerWidth,(b+.5)*innerHeight]};
 function cm(c,now){const s=(now-c.t)/1000,k=View.reduce?0:1;let z=1.07,x=smx*.030*k,y=-smy*.018*k;if(c.mode==='push')z+=.16*(1-Math.exp(-s/20))*k;else if(c.mode==='in')z+=.055*(1-Math.exp(-s/16))*k;else{x+=Math.sin(s*.09)*.016*k;z+=.03}x+=Math.sin(s*.21)*.004*k;y+=Math.sin(s*.17+1)*.003*k;return[x,y,z+push*.2,0]}
 let fogv=1,last=performance.now(),slow=0,cnt=0;
-function frame(now){requestAnimationFrame(frame);const dt=Math.min(.1,(now-last)/1000);last=now;if(document.hidden||!cur)return;
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.1,(now-last)/1000);last=now;if(document.hidden||!cur||View.paused)return;
  cnt++;if(cnt>40){slow=slow*.95+dt*.05;if(slow>.042&&View.q>.5){View.q-=.12;slow=.02;cnt=0}}
  const d=Math.min(devicePixelRatio||1,1.5)*View.q,w=Math.max(320,Math.round(innerWidth*d)),h=Math.max(180,Math.round(innerHeight*d));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
  smx+=(mx-smx)*dt*2.2;smy+=(my-smy)*dt*2.2;push+=(tpush-push)*Math.min(1,dt*2);fx.flash*=Math.exp(-dt*1.5);if(fx.flash<.004)fx.flash=0;fx.shake*=Math.exp(-dt*2.6);for(const k of['dim','heart','red','lift'])fx[k]+=(fx['t'+k]-fx[k])*Math.min(1,dt*2.4);

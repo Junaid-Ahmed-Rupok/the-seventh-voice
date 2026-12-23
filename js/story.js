@@ -4,6 +4,9 @@
 const n=(...t)=>t.map(x=>({n:x})), s=(w,...t)=>t.map(x=>({s:w,t:x})), F=a=>a.flat(Infinity);
 const S={};
 S.prologue=F([
+{cine:1},{bg:'title',mus:'war',cam:'in',d:.1},
+n("Stalingrad. Nearly two million people were killed, wounded or captured for this city.","I know how it ends. I was born fifty-six years after it.","They made me fight in it anyway."),
+{cine:0},{fx:'dim'},
 {ch:0,title:'The Question',sub:'Dhaka, 2047'},
 {bg:'dhaka',mus:'rain',cam:'in'},
 n("Rain over Hatirjheel. Past two in the morning. Just me and the machine."),
@@ -147,12 +150,12 @@ S.ch5=F([
 s('junaid',"From the north, here, and the south, here. The nineteenth, at dawn. Move everything you have."),
 s('veith',"Then you'll want to be there. I've found you a tank."),
 {battle:'armour'},
-{bg:'volga',mus:'victory',cam:'in'},
-n("By December there is no Don Front. The city falls on a Sunday. The river burns for three days."),
+{bg:'after',mus:'victory',cam:'in'},
+n("By December there is no Don Front. The city falls on a Sunday. It burns for three days."),
 s('emil',"They say you did this. The whole army's talking about it."),
 {c:[
  {t:'"I moved some arrows."',r:F([s('emil',"That's what Dr Veith said you'd say. He was so proud.")])},
- {t:'"How many, Emil?"',set:{asked:1},r:F([s('emil',"How many what?"),n("Then he understands. He looks at the water.")])}]},
+ {t:'"How many, Emil?"',set:{asked:1},r:F([s('emil',"How many what?"),n("Then he understands. He looks at the fire.")])}]},
 n("Moscow in May. The Soviet Union ends on a Tuesday, in a railway car, with a borrowed pen. Everyone uses my first name now. They say it warmly."),
 {bg:'archive',mus:'archive',cam:'in'},
 {card:'Four months later'},
@@ -192,7 +195,7 @@ S.truth=F([
 n("I tell myself the machine might be mistaken. I tell myself there'll be time, later, to be good."),
 s('junaid',"The north flank. And the south. Dawn."),
 {fx:'boom'},
-{bg:'volga',mus:'void',cam:'drift'},
+{bg:'after',mus:'void',cam:'drift'},
 n("It isn't mistaken."),
 n("You have seen this part already. It takes four months. Everyone is very kind to me."),
 {bg:'archive',mus:'archive',cam:'in'},

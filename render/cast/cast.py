@@ -1,0 +1,210 @@
+"""Builds the cast from Microsoft Rocketbox avatars (MIT): period clothes painted over the scans, helmets and webbing added, lip-sync shapes kept."""
+import sys,os,glob,subprocess; sys.path.insert(0,'/home/claude/work/war')
+from mk import *; from PIL import Image,ImageFilter; import cv2
+AV='/home/claude/work/ext/rbx/Assets/Avatars/'; TMP='/home/claude/work/cast/tmp/'; os.makedirs(TMP,exist_ok=True)
+def path(n): return glob.glob(AV+'*/'+n)[0]
+KEYS={'AA_VI_01_PP':'PP','AA_VI_02_FF':'FF','AA_VI_10_aa':'aa','AA_VI_11_E':'E','AA_VI_13_O':'O','AA_VI_14_U':'U','AK_25_JawOpen':'jaw','AK_03_BrowInnerUp':'browUp','AK_44_MouthSmileLeft':'smileL','AK_45_MouthSmileRight':'smileR','AK_30_MouthFrownLeft':'frownL','AK_31_MouthFrownRight':'frownR','AK_09_EyeBlinkLeft':'blinkL','AK_10_EyeBlinkRight':'blinkR','AK_01_BrowDownLeft':'browDL','AK_02_BrowDownRight':'browDR'}
+def load(n):
+    b=set(bpy.data.objects); bpy.ops.import_scene.fbx(filepath=f'{path(n)}/Export/{n}_facial.fbx'); new=[o for o in bpy.data.objects if o not in b]; ar=[o for o in new if o.type=='ARMATURE'][0]; ms=[o for o in new if o.type=='MESH']
+    for o in [ar]+ms: o.animation_data_clear()
+    for pb in ar.pose.bones: pb.matrix_basis=Matrix()
+    for o in new:
+        if o.type=='EMPTY': bpy.data.objects.remove(o)
+    bpy.ops.object.select_all(action='DESELECT'); 
+    for o in [ar]+ms: o.select_set(True)
+    bpy.context.view_layer.objects.active=ar; bpy.ops.object.parent_clear(type='CLEAR_KEEP_TRANSFORM'); 
+    for o in [ar]+ms: o.data.use_fake_user=False
+    bpy.ops.object.transform_apply(location=True,rotation=True,scale=True)
+    bpy.ops.object.select_all(action='DESELECT'); ms[0].select_set(True); bpy.context.view_layer.objects.active=ms[0]; bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.separate(type='MATERIAL'); bpy.ops.object.mode_set(mode='OBJECT')
+    P={}
+    for o in bpy.data.objects:
+        if o.type=='MESH' and o not in b and o.data.materials:
+            k=o.data.polygons and o.data.materials[o.data.polygons[0].material_index].name.split('.')[0].split('_')[-1]
+            if k: P.setdefault(k,o)
+    low=min((o.matrix_world@v.co).z for o in P.values() for v in o.data.vertices); return ar,P,low
+def bones(ar): return {b.name.replace('Bip01 ',''):np.array(ar.matrix_world@b.head_local) for b in ar.data.bones}
+def tex(n,kind,what='color'):
+    f=[x for x in glob.glob(f'{path(n)}/Textures/*_{kind}_{what}*.tga') if 'wrinkle' not in x]; return Image.open(f[0]) if f else None
+# ---- painting ----
+def cloth_paint(im,nm,cfg):
+    """replace printed cloth by plain wool, keeping the folds of the scan"""
+    a=np.asarray(im.convert('RGB').resize((2048,2048))).astype('f4')/255; N=a.shape[0]; y,x=np.mgrid[0:N,0:N]/N; l=a@np.array([.3,.59,.11],'f4')
+    fold=cv2.GaussianBlur(l,(0,0),cfg.get('blur',12)); m=cv2.GaussianBlur(l,(0,0),90); f=np.clip(fold/np.maximum(m,.02),.5,1.5)
+    n=np.asarray(nm.convert('RGB').resize((2048,2048))).astype('f4')/255; ny=(n[...,1]-.5)*2; nx=(n[...,0]-.5)*2; f=f*(1+.38*ny+.16*nx)
+    r=np.random.default_rng(1); w=r.normal(0,1,(N,N)).astype('f4'); w=cv2.GaussianBlur(w,(0,0),1.1)*2.2; big=cv2.resize(r.normal(0,1,(40,40)).astype('f4'),(N,N),interpolation=cv2.INTER_CUBIC); f=f*(1+.05*w)*(1+.03*big)
+    legs=(y<.455)&((x<.293)|(x>.707)); boots=(y>.69)&(((x>.24)&(x<.318))|((x<.76)&(x>.682))|((y>.885)&(x>.24)&(x<.76))); hands=(y>.832)&((x<.255)|(x>.745)); col=np.ones((N,N,3),'f4')*np.array(cfg['tunic'],'f4'); col[legs]=cfg['trousers']
+    o=col*f[...,None]
+    if cfg.get('jack'):
+        s=np.clip((y-.30)/.012,0,1)*legs; o=o*(1-s[...,None])+np.array(cfg['boot'],'f4')*(f*(1+.12*big))[...,None]*s[...,None]
+    dirt=np.clip(big*.5+.5*cv2.resize(r.normal(0,1,(150,150)).astype('f4'),(N,N),interpolation=cv2.INTER_CUBIC)-cfg.get('clean',.55),0,1)[...,None]*cfg.get('dirt',.5)*.45; o=o*(1-dirt)+np.array([.30,.25,.19],'f4')*dirt*f[...,None]*.9
+    o[boots]=(np.array(cfg['boot'],'f4')*np.clip(l/np.maximum(cv2.GaussianBlur(l,(0,0),60),.05),.45,1.7)[...,None])[boots]; hd=a*np.array([.93,.90,.88],'f4')*(1-.25*np.clip(big,0,1)[...,None]*cfg.get('dirt',.5)*2); o[hands]=hd[hands]
+    return Image.fromarray((np.clip(o,0,1)*255).astype('u1'))
+def head_paint(im,cfg):
+    a=np.asarray(im.convert('RGB').resize((2048,2048))).astype('f4')/255; N=2048; r=np.random.default_rng(3); g=cv2.resize(r.normal(0,1,(60,60)).astype('f4'),(N,N),interpolation=cv2.INTER_CUBIC); g2=cv2.resize(r.normal(0,1,(300,300)).astype('f4'),(N,N),interpolation=cv2.INTER_CUBIC); y,x=np.mgrid[0:N,0:N]/N; keep=((x<.2)&(y>.68))|((x<.36)&(y>.82)); k=cfg.get('grime',0)*(.16+.55*cv2.GaussianBlur(np.clip(g*.5+g2*.22+.1,0,1),(0,0),9)+.18*np.clip(g2*.5,0,1)); k[keep]=0
+    sat=a.mean(2,keepdims=True); b=sat+(a-sat)*cfg.get('sat',.85); b=b*np.array(cfg.get('tint',(1,1,1)),'f4'); b=b*(1-k[...,None])+np.array([.20,.16,.13],'f4')*k[...,None]
+    c=np.where(keep[...,None],a,b)
+    if cfg.get('dark'): e=np.hypot((x-.5)/.215,(y-.30)/.205); h=np.clip((e-1)/.1,0,1)*np.clip((.42-y)/.05,0,1); c=c*(1-.78*h[...,None])
+    if cfg.get('eyes'): d=np.hypot(x-.2625,y-.93); i=np.clip((.034-d)/.004,0,1)[...,None]; c=c*(1-i)+c*np.array([.75,.48,.32],'f4')*i
+
+    if cfg.get('collar'): m=(y>.47)&~keep; lum=cv2.GaussianBlur(a.mean(2),(0,0),12); c=np.where((m&(a.max(2)-a.min(2)<.18))[...,None],np.array(cfg['collar'],'f4')*np.clip(lum/.5,.6,1.3)[...,None],c)
+    return Image.fromarray((np.clip(c,0,1)*255).astype('u1'))
+def plain(im,cfg):
+    a=np.asarray(im.convert('RGB').resize((2048,2048))).astype('f4')/255; s=a.mean(2,keepdims=True); N=2048; y,x=np.mgrid[0:N,0:N]/N; hands=(y>.832)&((x<.255)|(x>.745)); 
+    if cfg.get('noprint'): m=np.zeros((N,N),'u1'); m[int(.52*N):int(.70*N),int(.43*N):int(.57*N)]=1; a=cv2.inpaint((a[::4,::4]*255).astype('u1'),m[::4,::4],4,cv2.INPAINT_TELEA); a=cv2.resize(a,(N,N)).astype('f4')/255*(m[...,None])+np.asarray(im.convert('RGB').resize((N,N))).astype('f4')/255*(1-m[...,None]); s=a.mean(2,keepdims=True)
+    o=s+(a-s)*cfg.get('sat',.6); o=np.clip(o*np.array(cfg.get('mul',(1,1,1)),'f4')+cfg.get('add',0),0,1); o[hands]=(a*np.array(cfg.get('skin',(.95,.92,.9)),'f4'))[hands]; return Image.fromarray((o*255).astype('u1'))
+def officer(im,nm,cfg):
+    a=np.asarray(im.convert('RGB').resize((2048,2048))).astype('f4')/255; N=2048; y,x=np.mgrid[0:N,0:N]/N; l=a.mean(2); sat=a.max(2)-a.min(2); hands=(y>.832)&((x<.255)|(x>.745)); gold=(sat>.16)&~hands; light=(l>.42)&~hands
+    k=cv2.dilate((gold|light).astype('u1'),np.ones((9,9))); base=cv2.inpaint((a*255).astype('u1'),k,5,cv2.INPAINT_TELEA).astype('f4').mean(2)/255; n=np.asarray(nm.convert('RGB').resize((2048,2048))).astype('f4')/255; f=np.clip(base/.10,.55,1.6)*(1+.35*(n[...,1]-.5)*2); r=np.random.default_rng(1); w=cv2.GaussianBlur(r.normal(0,1,(N,N)).astype('f4'),(0,0),1.1)*2.2; f*=1+.05*w
+    legs=(y<.455)&((x<.293)|(x>.707)); shoes=(y>.69)&(((x>.24)&(x<.318))|((x<.76)&(x>.682))|((y>.885)&(x>.24)&(x<.76))); o=np.array(cfg['tunic'],'f4')*f[...,None]; o[legs]=(np.array(cfg['trousers'],'f4')*f[...,None])[legs]
+    s=np.clip((y-.26)/.012,0,1)*legs; o=o*(1-s[...,None])+np.array([.055,.05,.047],'f4')*(f*1.1)[...,None]*s[...,None]
+    btn=gold&(x>.47)&(x<.53)&(y>.5)&(y<.8); o[btn]=(np.array([.42,.40,.34],'f4')*np.clip(l/.5,.4,1.4)[...,None])[btn]; o[shoes]=(np.array([.055,.05,.047],'f4')*np.clip(l/.08,.5,2)[...,None])[shoes]; o[hands]=(a*.93)[hands]; return Image.fromarray((np.clip(o,0,1)*255).astype('u1'))
+# ---- wardrobe ----
+FG=(.31,.322,.29); KH=(.52,.46,.32); BT=(.085,.07,.058)
+GER=dict(tunic=FG,trousers=(.30,.31,.285),boot=BT,jack=1,dirt=.55); SOV=dict(tunic=KH,trousers=(.47,.41,.29),boot=(.10,.085,.07),jack=1,dirt=.6); GEW=dict(GER,tunic=(.36,.37,.35),clean=.3); SOW=dict(SOV,tunic=(.42,.375,.29),clean=.3)
+W=dict(
+ ger=dict(body='Military_Male_05',head='Male_Adult_16',paint=('cloth',GER),hp=dict(grime=.55),gear='ger'),
+ ger2=dict(body='Military_Male_05',head='Male_Adult_14',paint=('cloth',GER),hp=dict(grime=.6),gear='ger'),
+ sov=dict(body='Military_Male_05',head='Male_Adult_08',paint=('cloth',SOV),hp=dict(grime=.6),gear='sov'),
+ sov2=dict(body='Military_Male_05',head='Male_Adult_13',paint=('cloth',SOV),hp=dict(grime=.65,tint=(.93,.86,.78),eyes=1),gear='sov'),
+ gerw=dict(body='Military_Male_05',head='Male_Adult_14',paint=('cloth',GEW),hp=dict(grime=.5,tint=(.98,.92,.92)),gear='gerw'),
+ sovw=dict(body='Military_Male_05',head='Male_Adult_08',paint=('cloth',SOW),hp=dict(grime=.4),gear='sovw'),
+ emil=dict(body='Military_Male_05',head='Male_Adult_16',paint=('cloth',GER),hp=dict(grime=.4),gear='emil'),
+ veith=dict(body='Male_Adult_03',head='Male_Adult_03',paint=('plain',dict(sat=.35,mul=(.62,.62,.64))),hp=dict(sat=.8),gear='glasses'),
+ off1=dict(body='Pilot_Male_01',head='Pilot_Male_01',paint=('officer',dict(tunic=(.25,.27,.235),trousers=(.22,.225,.21))),hp=dict(sat=.8),cap=(.25,.27,.235)),
+ off2=dict(body='Pilot_Male_02',head='Pilot_Male_02',paint=('officer',dict(tunic=(.25,.27,.235),trousers=(.22,.225,.21))),hp=dict(sat=.8),cap=None),
+ him=dict(body='Pilot_Male_02',head='Male_Adult_20',paint=('officer',dict(tunic=(.31,.285,.235),trousers=(.06,.06,.06))),hp=dict(sat=.7)),
+ vera=dict(body='Female_Adult_09',head='Female_Adult_09',paint=('plain',dict(sat=.5,mul=(.62,.56,.52))),hp=dict(sat=.8,grime=.25)),
+ shama=dict(body='Female_Adult_07',head='Female_Adult_07',paint=('plain',dict(sat=.8,mul=(.7,.72,.8),skin=(.78,.66,.58))),hp=dict(sat=1.0,tint=(.80,.68,.60),eyes=1)),
+ junaid=dict(body='Male_Adult_03',head='Male_Adult_20',paint=('plain',dict(sat=.4,mul=(.5,.52,.55),skin=(.78,.66,.58))),hp=dict(tint=(.80,.68,.60),eyes=1)),
+ karim=dict(body='Male_Child_01',head='Male_Child_01',paint=('plain',dict(sat=.1,mul=(1.05,.95,.75),noprint=1,skin=(.70,.56,.47))),hp=dict(tint=(.70,.56,.47),sat=1.05,grime=.2,eyes=1)),
+ girl=dict(body='Female_Child_02',head='Female_Child_02',paint=('plain',dict(sat=.5,mul=(.8,.8,.85),skin=(.74,.60,.51))),hp=dict(tint=(.74,.60,.51),eyes=1)),
+ misha=dict(body='Male_Child_01',head='Male_Child_01',paint=('plain',dict(sat=.12,mul=(.72,.62,.50),noprint=1)),hp=dict(sat=.85,grime=.35)),
+)
+def flat(nm,n):
+    a=np.array(nm.convert('RGB').resize((1024,1024),Image.LANCZOS))
+    if n.startswith('off') and n.endswith('_head'): a[int(.905*1024):,int(.56*1024):]=(128,128,255)
+    if n[:3] in('off','him') and n.endswith('_body'): a[700:790,535:640]=cv2.GaussianBlur(a[700:790,535:640],(0,0),14); a[930:,380:620]=(128,128,255)
+    return Image.fromarray(a)
+def mat_tex(n,c,nm,rough=.8,alpha=False):
+    m=bpy.data.materials.new(n); m.use_nodes=True; t=m.node_tree; b=t.nodes['Principled BSDF']; L=t.links.new; f=TMP+n+'.png'; c.save(f); i=t.nodes.new('ShaderNodeTexImage'); i.image=bpy.data.images.load(f); L(i.outputs[0],b.inputs['Base Color']); b.inputs['Roughness'].default_value=rough; b.inputs['Metallic'].default_value=0
+    if alpha: L(i.outputs[1],b.inputs['Alpha'])
+    if nm is not None: g=TMP+n+'_n.png'; flat(nm,n).save(g); j=t.nodes.new('ShaderNodeTexImage'); j.image=bpy.data.images.load(g); j.image.colorspace_settings.name='Non-Color'; q=t.nodes.new('ShaderNodeNormalMap'); L(j.outputs[0],q.inputs['Color']); L(q.outputs[0],b.inputs['Normal'])
+    return m
+def ring(c,rx,ry,z,n=28,fr=0): return [(c[0]+rx*math.cos(q),c[1]+ry*math.sin(q),z+fr*max(0,-math.sin(q))) for q in np.linspace(0,2*math.pi,n,endpoint=False)]
+def gear(kind,J,body):
+    """helmets, belts, pouches and packs, returned as (mesh accumulator, bone per vertex)"""
+    a=M(); B=[]; S=lambda b: B.extend([b]*(len(a.V)-len(B))); eye=(J['LEye']+J['REye'])/2; hc=np.array([0,eye[1]+.090,eye[2]+.040]); t=kind[:3]; lea=(.10,.075,.055)
+    def fit(z,ang):  # body surface distance from the axis at height z
+        d=Vector((math.cos(ang),math.sin(ang),0)); c=Vector((0,J['Spine1'][1],z)); h=body.ray_cast(c+d*.6,-d); return .6-h[3] if h[0] else .15
+    if kind=='glasses':
+        for sg in(-1,1):
+            e=J['LEye'] if sg>0 else J['REye']; c=(e[0],e[1]-.027,e[2]-.001); P=[(c[0]+.0205*math.cos(q),c[1]-.001,c[2]+.0195*math.sin(q)) for q in np.linspace(0,2*math.pi,24,endpoint=False)]
+            for i in range(24): a.cyl(P[i],P[(i+1)%24],.0009,(.12,.10,.07),1,5)
+            a.cyl((c[0]+sg*.020,c[1],c[2]+.004),(sg*.073,c[1]+.075,c[2]+.006),.0009,(.12,.10,.07),1,5)
+        a.cyl((-.012,J['LEye'][1]-.029,J['LEye'][2]+.004),(.012,J['LEye'][1]-.029,J['LEye'][2]+.004),.0009,(.12,.10,.07),1,5); S('Head'); return a,B
+    hel=dict(ger=(.215,.235,.21),gerw=(.60,.61,.62),emil=(.215,.235,.21),sov=(.25,.29,.17))
+    if kind=='sovw':
+        fur=(.33,.27,.20); a.loft([ring(hc,r,r*1.17,hc[2]+z) for z,r in((-.012,.100),(-.018,.113),(.0,.121),(.035,.122),(.050,.110))],fur,0); a.loft([ring(hc,r,r*1.17,hc[2]+z) for z,r in((.04,.106),(.085,.101),(.112,.080),(.124,.04))],(.40,.36,.27),0)
+        for sg in(-1,1): a.box((hc[0]+sg*.101,hc[1]+.005,hc[2]-.052),(.028,.105,.115),fur,0,.012)
+        a.box((hc[0],hc[1]-.128,hc[2]+.012),(.15,.030,.062),fur,0,.013); S('Head')
+    else:
+        g=t in('ger','emi','ger'); R=[(.124,-.004),(.121,.030),(.113,.060),(.098,.086),(.074,.105),(.042,.116),(.012,.119)]
+        rim=[(.151,-.056),(.146,-.047),(.133,-.030),(.126,-.014)] if g else [(.139,-.042),(.136,-.034),(.128,-.020)]
+        fr=.030 if g else .012; k=len(rim); sec=[ring(hc,r*.915,r*1.10,hc[2]+z,40,fr*(1-i/k)) for i,(r,z) in enumerate(rim)]+[ring(hc,r*.915,r*1.10,hc[2]+z,40) for r,z in R]
+        a.loft(sec,hel[kind],1,False); a.loft([ring(hc,r*.915-.004,r*1.10-.004,hc[2]+z,40,fr*(1-i/k)) for i,(r,z) in enumerate(rim)]+[ring(hc,r*.915-.004,r*1.10-.004,hc[2]+z-.003,40) for r,z in R],(.06,.05,.045),0,False)
+        jaw=J['MJaw']; ch=eye[2]-.105
+        for sg in(-1,1): a.cyl((sg*.084,hc[1]-.010,hc[2]-.03),(sg*.068,hc[1]-.035,ch+.012),.0055,lea,1,6); a.cyl((sg*.068,hc[1]-.035,ch+.012),(0,eye[1]-.004,ch-.018),.0055,lea,1,6)
+        S('Head')
+    by=J['Spine1'][1]; z=J['Spine1'][2]-.01; A=np.linspace(0,2*math.pi,36,endpoint=False); r=np.array([fit(z,q) for q in A]); r=np.maximum(r,np.roll(r,1)*.5+np.roll(r,-1)*.5)+.007
+    a.loft([[((r[i]+d)*math.cos(q),by+(r[i]+d)*math.sin(q),z+h) for i,q in enumerate(A)] for h,d in((-.022,-.004),(-.022,.004),(.022,.004),(.022,-.004))],lea,1,False)
+    at=lambda ang,h=0,o=.0:(lambda q:(q*math.cos(ang),by+q*math.sin(ang),z+h))(fit(z+h,ang)+o); fr_=-math.pi/2
+    a.box(at(fr_,0,.014),(.052,.010,.044),(.34,.34,.32) if t!='sov' else (.36,.30,.16),1,.003)
+    for sg in(-1,1):
+        if t!='sov':
+            for i in range(3): q=fr_+sg*(.42+.27*i); p=at(q,-.018,.024); a.box(p,(.044,.034,.062),lea,1,.006,(0,0,q-fr_))
+        else: q=fr_+sg*.62; a.box(at(q,-.02,.026),(.088,.044,.082),lea,1,.010,(0,0,q-fr_))
+    q=math.pi/2+.65; a.box(at(q,-.085,.030),(.18,.070,.20),(.36,.34,.26),0,.03,(0,0,q-math.pi/2)); p=at(math.pi/2-.7,-.09,.045); a.cyl((p[0],p[1],p[2]+.075),(p[0],p[1],p[2]-.07),.050,(.27,.27,.22),0,12); S('Spine')
+    c=J['Spine2'][2]
+    if t!='sov':
+        pz=z+.13; o=fit(pz,math.pi/2)+.055; a.cyl((.17,by+o-.02,pz+.10),(-.02,by+o,pz-.10),.055,(.22,.24,.20),1,14); a.box((-.09,by+o-.01,pz+.05),(.15,.07,.14),(.38,.37,.28),0,.02); S('Spine1')
+        for sg in(-1,1):  # shoulder straps
+            P=[]
+            for h in np.linspace(z+.01,J['L Clavicle'][2]+.055,9):
+                x=sg*(.085+.02*(h-z)/.4); s=body.ray_cast(Vector((x,-1,h)),Vector((0,1,0))); 
+                if s[0]: P.append((x,s[0][1]-.004,h))
+            P=[(p[0],min(q[1] for q in P[max(0,k-1):k+2])+.001,p[2]) for k,p in enumerate(P)]; a.loft([[(p[0]-.014,p[1],p[2]),(p[0]-.014,p[1]-.006,p[2]),(p[0]+.014,p[1]-.006,p[2]),(p[0]+.014,p[1],p[2])] for p in P],lea,1,True)
+        S('Spine2')
+    else:
+        # rolled greatcoat slung across the chest
+        P=[]
+        for q in np.linspace(0,2*math.pi,22,endpoint=False):
+            zz=c+.05+.235*math.sin(q+.5); x=.155*math.cos(q); front=math.cos(q-.6)>=0; 
+        a.box((0,by+fit(c-.03,math.pi/2)+.045,c-.05),(.25,.10,.27),(.40,.36,.25),0,.05); S('Spine2')
+    return a,B
+def build(name,film=True):
+    c=W[name]; reset(); ar,P,low=load(c['body']); 
+    for n in list(P):
+        if c['head']!=c['body'] and n!='body' : bpy.data.objects.remove(P.pop(n))
+    J=bones(ar)
+    if c['head']!=c['body']:
+        ar2,P2,l2=load(c['head']); J2=bones(ar2); d=Vector(J['Head']-J2['Head']); bpy.data.objects.remove(P2.pop('body'))
+        for n,o in P2.items():
+            o.parent=None; [setattr(k.co if 0 else v,'co',v.co+d) for v in o.data.vertices]
+            if o.data.shape_keys:
+                for kb in o.data.shape_keys.key_blocks:
+                    q=np.empty(len(kb.data)*3); kb.data.foreach_get('co',q); q=q.reshape(-1,3)+np.array(d); kb.data.foreach_set('co',q.ravel())
+            P[n]=o
+        bpy.data.objects.remove(ar2)
+    # trim caps off soldiers' own heads is not needed: heads come from civilians
+    kind,cfg=c['paint']; bi=tex(c['body'],'body'); bn=tex(c['body'],'body','normal'); img=dict(cloth=lambda:cloth_paint(bi,bn,cfg),plain=lambda:plain(bi,cfg),officer=lambda:officer(bi,bn,cfg))[kind](); hi=head_paint(tex(c['head'],'head'),c.get('hp',{}))
+    if c['head'].startswith('Pilot'):
+        q=np.asarray(hi).astype('f4')/255; y,x=np.mgrid[0:2048,0:2048]/2048; cap=(y>.70)&(x>.42); l=q.mean(2); s=q.max(2)-q.min(2); g=cv2.dilate(((s>.15)&cap).astype('u1'),np.ones((9,9))); q2=cv2.inpaint((q*255).astype('u1'),g,5,cv2.INPAINT_TELEA).astype('f4')/255; top=(y<.88)&cap&(x<.92); z=q2.mean(2); cc=np.array((.25,.27,.235),'f4')*np.clip(z/.09,.6,1.5)[...,None]; q2=np.where(cap[...,None],np.where((y<.865)[...,None],cc,q2),q); hi=Image.fromarray((np.clip(q2,0,1)*255).astype('u1'))
+    ob=[]; o=P['body']; o.data.materials.clear(); o.data.materials.append(mat_tex(name+'_body',img,bn,.86)); o.name='body'; ob.append(o)
+    o=P['head']; o.data.materials.clear(); o.data.materials.append(mat_tex(name+'_head',hi,tex(c['head'],'head','normal'),.62)); o.name='head'; ob.append(o)
+    if 'opacity' in P:
+        o=P['opacity']; oi=tex(c['head'],'opacity'); 
+        if c.get('hp',{}).get('tint'): pass
+        o.data.materials.clear(); o.data.materials.append(mat_tex(name+'_hair',oi,None,.6,True)); o.name='hair'; ob.append(o)
+    for o in ob:
+        me=o.data; me.materials[0]; [setattr(p,'material_index',0) for p in me.polygons]; me.polygons.foreach_set('use_smooth',[True]*len(me.polygons))
+        try:
+            if me.has_custom_normals: bpy.context.view_layer.objects.active=o; bpy.ops.mesh.customdata_custom_splitnormals_clear()
+        except Exception: pass
+        if me.shape_keys:
+            bpy.context.view_layer.objects.active=o
+            for kb in list(me.shape_keys.key_blocks)[1:]:
+                if o.name!='head' or kb.name not in KEYS: o.shape_key_remove(kb)
+                else: kb.name=KEYS[kb.name]; kb.value=0
+            if o.name!='head': o.shape_key_clear()
+    if c.get('gear'):
+        P_=[];F_=[]
+        for o in ob[:1]: k=len(P_); P_+=[v.co[:] for v in o.data.vertices]; F_+=[[i+k for i in p.vertices] for p in o.data.polygons]
+        keep=[f for f in F_ if all(abs(P_[i][0])<.24 for i in f)]; bv=BVHTree.FromPolygons([Vector(p) for p in P_],keep); a,Bn=gear(c['gear'],J,bv); g=obj(a,'gear',[mat('g_cloth',.95),mat('g_hard',.55,.15)],aod=.25,sharp=.9)
+        for b in set(Bn): vg=g.vertex_groups.new(name='Bip01 '+b); vg.add([i for i,x in enumerate(Bn) if x==b],1,'REPLACE')
+        ob.append(g)
+        if c['gear'] not in('glasses',): # hide hair above the helmet rim
+            h=[o for o in ob if o.name=='head'][0]; eye=(J['LEye']+J['REye'])/2; hz=eye[2]+.040; cy=eye[1]+.090
+            for n in ('head','hair'):
+                for o in ob:
+                    if o.name==n and n=='hair':
+                        bm=bmesh.new(); bm.from_mesh(o.data); bmesh.ops.delete(bm,geom=[v for v in bm.verts if v.co.z>hz-.02],context='VERTS'); bm.to_mesh(o.data); bm.free()
+            def squash(p):
+                if p[2]>hz-.012:
+                    dx,dy=p[0],(p[1]-cy)/1.19; r=math.hypot(dx,dy); t=min(1,max(0,(p[2]-hz+.012)/.1)); lim=.103*math.sqrt(max(0,1-(t*.82)**2)); s=min(1,lim/max(r,1e-6)); return (dx*s,cy+dy*s*1.19,min(p[2],hz+.105))
+                return p
+            me=h.data; base_=[squash(v.co[:]) for v in me.vertices]; org=[v.co[:] for v in me.vertices]
+            if me.shape_keys:
+                for kb in me.shape_keys.key_blocks:
+                    for i,v in enumerate(kb.data): 
+                        if base_[i]!=org[i]: v.co=base_[i]
+            for i,v in enumerate(me.vertices): v.co=base_[i]
+    ar.location.z=0
+    for o in ob:
+        o.parent=ar; o.matrix_parent_inverse=Matrix(); [o.modifiers.remove(m) for m in list(o.modifiers) if m.type=='ARMATURE']; m=o.modifiers.new('a','ARMATURE'); m.object=ar
+    ar.name='rig'; ar.location=(0,0,-low); bpy.context.view_layer.update(); return ar,ob,J,low
+def exportc(name,out,morph=True):
+    bpy.ops.object.select_all(action='SELECT'); bpy.ops.export_scene.gltf(filepath=out,export_format='GLB',export_animations=False,export_morph=morph,export_morph_normal=False,export_skins=True,export_def_bones=False,export_yup=True,export_apply=False,export_vertex_color='ACTIVE',export_all_vertex_colors=False,export_active_vertex_color_when_no_material=True,export_image_format='AUTO',export_all_influences=False)
+if __name__=='__main__':
+    for n in (sys.argv[1:] or list(W)):
+        try: build(n); exportc(n,TMP+n+'.glb'); print('OK',n,os.path.getsize(TMP+n+'.glb')//1024,flush=True)
+        except Exception: import traceback; traceback.print_exc(); print('FAIL',n,flush=True)

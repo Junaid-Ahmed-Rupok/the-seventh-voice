@@ -4,7 +4,7 @@ def logs(x0,x1,y,z0,z1,m,ax='x',r=.13):
     for i in range(n+1):
         z=z0+r+i*r*1.86; cyl(((x0+x1)/2,y,z) if ax=='x' else (y,(x0+x1)/2,z),r,abs(x1-x0),m,(0,1.5708,0) if ax=='x' else (1.5708,0,0),18)
 UNI=(.052,.057,.047)
-def him(l,rot,seed=11): return figure(l,rot,coat=(.075,.066,.052),head='back',seed=seed,skirt=False,sub=1,hc=(.022,.014,.009),arm=40)
+def him(l,rot,seed=11): return figure(l,rot,coat=(.075,.066,.052),head='back',seed=seed,skirt=True,skirtlen=.76,sub=1,hc=(.022,.014,.009),arm=40)
 @scene
 def wolf_yard():
     start(world=(.010,.015,.028),exp=1.0); g=mat((.055,.042,.028),.95,0,1.6,.6,.8,9,.08,.6); hf=lambda X,Y:.10*fbm(X,Y,.5,5,2); terrain(-26,26,-4,46,260,hf,g)
@@ -44,12 +44,10 @@ def room():
     return pl,fl,fr,oak
 def bigmap(oak,y=2.6,w=3.6,d=1.9):
     box((0,y,.78),(w,d,.07),oak,bev=.012); [box((sx*(w/2-.16),y+sy*(d/2-.16),.38),(.13,.13,.76),oak) for sx in(-1,1) for sy in(-1,1)]
-    terrain(-w/2+.08,w/2-.08,y-d/2+.08,y+d/2-.08,90,lambda X,Y:.822+.0015*fbm(X,Y,3.,3,1),mat((.50,.43,.30),.85,0,2.2,.3,.08,30,.001,.25,col2=(.34,.36,.26)))
+    terrain(-w/2+.08,w/2-.08,y-d/2+.08,y+d/2-.08,90,lambda X,Y:.822+.0015*fbm(X,Y,3.,3,1),mapmat('don.png',-w/2+.08,w/2-.08,y-d/2+.08,y+d/2-.08))
     q=random.Random(5); rd=mat((.42,.04,.03),.6); bl=mat((.05,.09,.2),.6); bk=mat((.10,.20,.30),.8)
-    rv=lambda t:(.55-.3*t+.2*math.sin(5*t)+.1*math.sin(11*t),y-d/2+.1+(d-.2)*t,.828); tube([rv(t) for t in np.linspace(0,1,90)],.010,bk)
-    for i in range(30): x=q.uniform(-1.6,1.6); tube([(x+.06*math.sin(k*.6+i),y-d/2+.1+k*(d-.2)/19,.827) for k in range(20)],.0009,mat((.2,.15,.1),.9))
+    rv=lambda t:(.55-.3*t+.2*math.sin(5*t)+.1*math.sin(11*t),y-d/2+.1+(d-.2)*t,.828)
     for i in range(16): t=q.random(); p=rv(t); box((p[0]-q.uniform(.05,.4),p[1],.835),(.06,.04,.015),bl,(0,0,q.random()),.002); box((p[0]+q.uniform(.05,.4),p[1],.835),(.06,.04,.015),rd,(0,0,q.random()),.002)
-    for a,b in(((-1.1,y-.5),(.3,y+.1)),((-1.2,y+.5),(.35,y+.25))): tube([(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t+.12*math.sin(3.14*t),.829) for t in np.linspace(0,1,16)],.007,bl)
 def lamp(x,y,z,e,r=.26):
     ir=mat((.015,.07,.04),.2); lathe((x,y,z),[(.03,.17),(.07,.14),(r,.0),(r+.006,-.012)],ir); tube([(x,y,z+.17),(x,y,3)],.007,mat((.02,.02,.02),.5)); ball((x,y,z+.02),.04,mat((1,.75,.45),emit=45)); pt((x,y,z-.02),e,(1,.68,.36),.04)
 @scene
@@ -59,16 +57,14 @@ def wolf_room():
     box((0,7.4,.35),(4.9,.1,.7),pl); box((0,7.4,2.8),(4.9,.1,.4),pl); box((0,7.62,1.65),(5,.02,2.0),mat((.32,.46,.72),emit=1.1),bev=0)
     bk=mat((.012,.013,.012),.95); r=random.Random(3); [cyl((x,7.55,1.7),r.uniform(.03,.09),2.2,bk) for x in(-2.1,-1.72,-1.1,-.86,.75,1.3,1.42,2.05)]
     window(0,7.3,1.65,4.85,1.95,fr,5,2); area((0,7.2,1.7),(0,2,.6),2.6,70,(.5,.66,1))
-    him((.12,5.9,0),math.pi+.06); figure((-2.15,3.5,0),.75,coat=UNI,head='side',seed=3,sub=1,skirt=False); figure((2.25,3.6,0),-.8,coat=(.05,.054,.05),head='side',seed=8,sub=1,skirt=False,hc=(.2,.19,.18)); figure((2.95,4.6,0),-.7,coat=UNI,head='side',seed=12,sub=1,skirt=False)
+    him((.12,5.9,0),math.pi+.06); figure((-2.15,3.5,0),.75,coat=UNI,head='side',seed=3,sub=1,skirt=True,skirtlen=.76); figure((2.25,3.6,0),-.8,coat=(.05,.054,.05),head='side',seed=8,sub=1,skirt=True,skirtlen=.76,hc=(.2,.19,.18)); figure((2.95,4.6,0),-.7,coat=UNI,head='side',seed=12,sub=1,skirt=True,skirtlen=.76)
     [paper((x,y,.836),rot=a) for x,y,a in((-1.35,2.05,.2),(1.3,2.0,-.3),(1.2,3.1,.1))]; tube([(1.0+.035*math.cos(a),2.2+.035*math.sin(a),.85) for a in np.linspace(0,6.28,24)],.004,mat((.02,.02,.02),.3),True)
     box((-3.1,.6,.5),(.6,.6,.09),mat((.05,.02,.014),.4),bev=.03); box((-3.1,.32,.95),(.6,.08,.7),mat((.05,.02,.014),.4),bev=.03)
     cam((-.35,-1.3,1.55),(.08,5,1.28),29,6.2,4)
 @scene
 def wolf_shadow():
     start(world=(.003,.0035,.005),exp=.95); pl,fl,fr,oak=room(); bigmap(oak,1.1,3.2,1.5); box((0,5.0,1.5),(9,.1,3),pl)
-    m=mat((.50,.42,.28),.9,0,1.1,.35,.1,20,.002,.35,col2=(.30,.34,.24)); box((0,4.92,1.62),(4.6,.02,2.2),m,bev=0); q=random.Random(9); bl=mat((.10,.16,.26),.9); rd=mat((.42,.04,.03),.7)
-    for i in range(9): x=-2.0+i*.5; tube([(x+.18*math.sin(k*.35+i*1.7),4.905,.6+k*.105) for k in range(20)],.004,bl)
-    tube([(.2+.22*math.sin(k*.3),4.90,.58+k*.109) for k in range(20)],.013,rd); tube([(-1.0+.2*math.sin(k*.22+1),4.90,.58+k*.109) for k in range(20)],.010,mat((.03,.03,.05),.7))
+    box((0,4.92,1.62),(4.6,.02,2.2),mapmat('east.png',-2.3,2.3,.52,2.72,'xz'),bev=0); [box((0,4.915,z),(4.7,.03,.05),oak) for z in(.5,2.74)]
     # his shadow on the map of the East: low hard lamp behind him
     him((-.42,3.0,0),math.pi-.25); pt((-1.10,1.33,.99),110,(1,.62,.30),.016); ball((-1.14,1.25,.98),.03,mat((1,.7,.4),emit=60)); cyl((-1.14,1.25,.86),.05,.1,mat((.45,.30,.10),.25,1)); 
     area((3.8,-1,2.4),(1.5,3,1.2),1,10,(.45,.6,1))
