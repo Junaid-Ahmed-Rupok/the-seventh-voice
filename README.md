@@ -1,10 +1,20 @@
 # The Seventh Voice: Stalingrad
 
+[![Title screen: two figures in a ruined, snowbound street](docs/title.jpg)](https://junaid-ahmed-rupok.github.io/the-seventh-voice/)
+
 A cinematic story game that runs in the browser. Adolf Junaid, a mathematician from Dhaka in 2047, falls into 1942 knowing the one move that would break the Soviet Union. You play the winter he makes it. Then you play the night he has to choose again.
 
 **Play it:** https://junaid-ahmed-rupok.github.io/the-seventh-voice/
 
 About 30 minutes, three endings. Best on a laptop with headphones; it also works on phones.
+
+## Screenshots
+
+| | |
+| --- | --- |
+| ![Junaid's lab at night, with Tahmina speaking](docs/dhaka.jpg)<br>**Dhaka, 2047.** The night the question is asked. | ![A soldier crossing a ruined street through smoke](docs/crossing.jpg)<br>**The crossing.** Run in the smoke. Be a stone when it clears. |
+| ![Vera Orlova in a candlelit cellar](docs/cellar.jpg)<br>**The cellar.** Vera, a piano and eleven working keys. | ![Junaid beside a lamplit war map](docs/bunker.jpg)<br>**The map.** The night he has to choose. |
+| ![Emil by a river, with the city burning behind him](docs/volga.jpg)<br>**The winter we won.** What the victory looks like. | ![A field radio lit by candles, with a tuning dial](docs/radio.jpg)<br>**The short wave.** Find one listener in Bengal. |
 
 ## Controls
 
