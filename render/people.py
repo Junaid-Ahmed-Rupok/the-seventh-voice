@@ -17,9 +17,9 @@ def emil():
 def vera():
     h=Human('female',(0,0,1),34,fat=-.35,mods={'head/head-oval':.4,'cheek/l-cheek-bones-incr':.6,'eyes/l-eye-bag-incr':.25,'chin/chin-width-decr':.3},skincol=(.70,.49,.39),eye=(.13,.13,.08),flush=.55,seed=7)
     h.hair((.05,.03,.018),'side',.05,n=9000,hl=.56); h.brows((.05,.032,.02),.75,420,up=.001); lapelcoat(h,(.10,.075,.055)); hood(h,fabric((.20,.05,.045),420,.95,.45,var=.3),.017,seed=4); wrap(h,fabric((.19,.05,.045),420,.95,.45),big=.014,h_=.07,seed=5); fin(h,'vera',-.05)
-def tahmina():
+def shama():
     h=Human('female',(0,.25,.75),38,fat=.05,mods={'head/head-oval':.5,'nose/nose-scale-horiz-incr':.15,'mouth/mouth-scale-vert-incr':.3},skincol=(.46,.27,.17),eye=(.045,.022,.012),flush=.15,seed=9)
-    h.hair((.012,.008,.007),'long',.30,n=30000,k=14,rad=.00007); h.brows((.012,.008,.007),1.,600); f=fabric((.03,.10,.12),1200,.8,.3); h.garment(f,.012,bottom=.8); wrap(h,fabric((.36,.13,.05),1000,.8,.5),big=.013,h_=.07,seed=8); fin(h,'tahmina',-.05)
+    h.hair((.012,.008,.007),'long',.30,n=30000,k=14,rad=.00007); h.brows((.012,.008,.007),1.,600); f=fabric((.03,.10,.12),1200,.8,.3); h.garment(f,.012,bottom=.8); wrap(h,fabric((.36,.13,.05),1000,.8,.5),big=.013,h_=.07,seed=8); fin(h,'shama',-.05)
 if __name__=='__main__':
     for n in sys.argv[1:]:
         try: pscene(); globals()[n]()

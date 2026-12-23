@@ -13,11 +13,11 @@ n("Rain over Hatirjheel. Past two in the morning. The whole building has gone ho
  {x:.13,y:.2,l:'CHRONOS',d:["You ask it one thing: what would have happened if?","It doesn't guess. It computes the world again, with one thing changed."]},
  {x:.655,y:.86,l:'Watch',d:["CHRONOS on a strap. An offline copy of every archive we have, and enough charge for seven questions."]}
 ],need:2,prompt:'Look around the lab'},
-s('tahmina',"You're still working?"),
+s('shama',"You're still working?"),
 s('junaid',"একটা সমস্যার সমাধান না করে ঘুমাতে পারি না।\n(I can't sleep until a problem is solved.)"),
-s('tahmina',"Which problem?"),
-{c:[{t:'"The old one."',set:{honest:1},r:F([s('tahmina',"Char Alo. Junaid, the inquiry said you were right."),s('junaid',"I was right. That's what's wrong with it.")])},
-    {t:'"Just calibration."',r:F([s('tahmina',"You hum when you work. You stop when you lie."),n("I had stopped humming.")])}]},
+s('shama',"Which problem?"),
+{c:[{t:'"The old one."',set:{honest:1},r:F([s('shama',"Char Alo. Junaid, the inquiry said you were right."),s('junaid',"I was right. That's what's wrong with it.")])},
+    {t:'"Just calibration."',r:F([s('shama',"You hum when you work. You stop when you lie."),n("I had stopped humming.")])}]},
 n("She leaves. I play the only recording I have of my grandfather. He was seven in the famine year. He chose my name, and nobody ever got a clear answer about why."),
 {rec:'karim'},
 s('karim',"ওই আদল্ফ না রে। আরেকজন ছিল।\n(Not that Adolf. There was another one.)"),
@@ -309,7 +309,7 @@ s('junaid',"Karim. It's Karim. I was named after my grandfather.")
 ]);
 window.STORY=S;
 window.PEOPLE={
- junaid:{name:'Junaid',img:'junaid'},veith:{name:'Dr Konrad Veith',img:'veith'},emil:{name:'Emil Brandt',img:'emil'},vera:{name:'Vera Orlova',img:'vera'},tahmina:{name:'Tahmina',img:'tahmina'},
+ junaid:{name:'Junaid',img:'junaid'},veith:{name:'Dr Konrad Veith',img:'veith'},emil:{name:'Emil Brandt',img:'emil'},vera:{name:'Vera Orlova',img:'vera'},shama:{name:'Shama',img:'shama'},
  karim:{name:'Karim, on an old recording'},sys:{name:'CHRONOS'},girl:{name:'A schoolgirl'},teacher:{name:'Her teacher'}};
 window.ENDINGS={
  victory:{t:'The Victory',d:'You broke the Soviet Union. You were right about everything.',q:'Every branch of history has an archive. This is yours.'},
