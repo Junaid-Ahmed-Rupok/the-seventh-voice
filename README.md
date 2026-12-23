@@ -28,6 +28,7 @@ Everything below is drawn live in the browser.
 | Fire, aim | Left mouse, right mouse |
 | Reload, grenade, change gun | R, G, Q |
 | Man a gun, take ammunition | E |
+| Tanks on foot | Run to the orange marker, press E for the anti-tank gun. Hold right mouse for its sight, left mouse fires |
 | Tank | W S drive, A D turn, left mouse cannon, Space machine gun, right mouse sight |
 | Menu | Esc |
 
