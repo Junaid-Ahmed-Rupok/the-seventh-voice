@@ -40,9 +40,14 @@ const S={ /* per scene look: fog, weather, water, flicker */
  bunker:{w:[0,0,.08,.4],f:[.16,.11,.06,.22],u:[0,0,0,.09]},
  volga:{w:[0,0,1.0,1.2],f:[.34,.12,.045,.80],u:[.12,.485,1,.10]},
  archive:{w:[0,0,.07,0],f:[.07,.07,.065,.55],u:[0,0,0,.03]},
+ ridge:{w:[0,0,.8,.8],f:[.50,.30,.18,.55],u:[0,0,0,0]},
  steppe:{w:[0,1.25,0,0],f:[.66,.70,.76,1.35],u:[0,0,0,0]},
  dugout:{w:[0,.10,.05,.5],f:[.05,.06,.09,.1],u:[0,0,0,.16]},
  barisal:{w:[0,0,.10,0],f:[.86,.58,.42,.62],u:[.14,.56,1,0]},
+ wolf_yard:{w:[0,0,.10,0],f:[.10,.13,.18,.85],u:[0,0,0,.03]},
+ wolf_hall:{w:[0,0,.05,0],f:[.16,.10,.05,.30],u:[0,0,0,.05]},
+ wolf_room:{w:[0,0,.06,0],f:[.12,.15,.20,.40],u:[0,0,0,.03]},
+ wolf_shadow:{w:[0,0,.05,0],f:[.14,.08,.04,.18],u:[0,0,0,.14]},
  museum:{w:[0,0,.05,0],f:[.08,.08,.08,.15],u:[0,0,0,0]}};
 const View=window.View={ok:true,reduce:false,q:1};
 let gl,pr,L={},tex={},cur=null,nxt=null,mixv=0,mixd=1.2,t0=performance.now(),fx={flash:0,shake:0,dim:0,heart:0,red:0,lift:0,tdim:0,theart:0,tred:0,tlift:0},mx=0,my=0,smx=0,smy=0,cam={a:null,b:null},push=0,tpush=0,cv;
@@ -62,7 +67,7 @@ View.free=function(k){const keep=[k,cur&&cur.n];const ks=Object.keys(tex);if(ks.
 View.fx=(k,v)=>{if('t'+k in fx)fx['t'+k]=v;else fx[k]=v};View.push=v=>tpush=v;View.scene=()=>nxt?nxt.n:cur&&cur.n;
 /* where does an image point land on screen? */
 View.project=function(x,y){const A=16/9,S=innerWidth/innerHeight,z=1.07+push*.2;let a=(x-.5)*z,b=(y-.5)*z;if(S>A)b*=S/A;else a*=A/S;return[(a+.5)*innerWidth,(b+.5)*innerHeight]};
-function cm(c,now){const s=(now-c.t)/1000,k=View.reduce?0:1;let z=1.07,x=smx*.030*k,y=-smy*.018*k;if(c.mode==='in')z+=.055*(1-Math.exp(-s/16))*k;else{x+=Math.sin(s*.09)*.016*k;z+=.03}x+=Math.sin(s*.21)*.004*k;y+=Math.sin(s*.17+1)*.003*k;return[x,y,z+push*.2,0]}
+function cm(c,now){const s=(now-c.t)/1000,k=View.reduce?0:1;let z=1.07,x=smx*.030*k,y=-smy*.018*k;if(c.mode==='push')z+=.16*(1-Math.exp(-s/20))*k;else if(c.mode==='in')z+=.055*(1-Math.exp(-s/16))*k;else{x+=Math.sin(s*.09)*.016*k;z+=.03}x+=Math.sin(s*.21)*.004*k;y+=Math.sin(s*.17+1)*.003*k;return[x,y,z+push*.2,0]}
 let fogv=1,last=performance.now(),slow=0,cnt=0;
 function frame(now){requestAnimationFrame(frame);const dt=Math.min(.1,(now-last)/1000);last=now;if(document.hidden||!cur)return;
  cnt++;if(cnt>40){slow=slow*.95+dt*.05;if(slow>.042&&View.q>.5){View.q-=.12;slow=.02;cnt=0}}

@@ -4,6 +4,7 @@ let C,M,bus,rev,nb,cur=null,vol=.8;const A=window.Sound={on:false};
 A.init=function(){if(C){C.resume();return}const K=window.AudioContext||window.webkitAudioContext;if(!K)return;C=new K;M=C.createGain();M.gain.value=vol;const cp=C.createDynamicsCompressor();cp.threshold.value=-16;M.connect(cp);cp.connect(C.destination);bus=C.createGain();bus.connect(M);
  rev=C.createConvolver();const L=C.sampleRate*3.2,b=C.createBuffer(2,L,C.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/L,2.6)}rev.buffer=b;const rg=C.createGain();rg.gain.value=.5;rev.connect(rg);rg.connect(M);
  nb=C.createBuffer(1,C.sampleRate*4,C.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;A.on=true;if(A.want)A.mus(A.want)};
+A.ctx=()=>C?{C,bus,rev,nb}:null;
 A.vol=v=>{vol=v;if(M)M.gain.setTargetAtTime(v,C.currentTime,.05)};
 const g=(v,to)=>{const x=C.createGain();x.gain.value=v;x.connect(to||bus);return x};
 const flt=(ty,f,q,to)=>{const x=C.createBiquadFilter();x.type=ty;x.frequency.value=f;x.Q.value=q||.7;x.connect(to);return x};

@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Seventh Voice: Stalingrad</title>
-<meta name="description" content="A cinematic story game. One man knows how to break the Soviet Union. You play the winter he does it, and the night he has to choose again.">
+<meta name="description" content="A first-person war game with a story. One man knows how to break the Soviet Union. You play the winter he does it, and the night he has to choose again.">
 <meta name="theme-color" content="#0b0c0d">
 <meta property="og:title" content="The Seventh Voice: Stalingrad">
 <meta property="og:description" content="He knows how to win the war. That is the worst thing that could have happened.">
 <meta property="og:image" content="https://junaid-ahmed-rupok.github.io/the-seventh-voice/assets/cover.jpg">
 <link rel="icon" href="assets/icon.svg">
 <link rel="preload" href="assets/fonts/vollkorn-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/game.css">
+<link rel="stylesheet" href="css/game.css"><link rel="stylesheet" href="css/war.css">
 </head>
 <body class="at-title">
 <canvas id="view" aria-hidden="true"></canvas>
@@ -29,12 +29,12 @@
 <button id="menuBtn" aria-label="Menu">Menu</button>
 <section id="title">
   <div class="tt"><h1><span>The Seventh</span><span>Voice</span></h1><p class="sub">Stalingrad</p></div>
-  <p class="hook">He knows the one move that would break the Soviet Union.<br>You will play the winter he makes it, and then the night he has to choose again.</p>
-  <div class="go"><button id="bNew" disabled>Loading</button><button id="bCont" hidden>Continue</button><button id="bChap">Chapters</button><button id="bSet">Settings</button></div>
-  <p class="note">About 30 minutes. Best with headphones. War, hunger and mass murder are part of the story; violence is mostly implied.</p>
+  <p class="hook">He knows the one move that would break the Soviet Union.<br>They gave him a rifle to see if he would live.</p>
+  <div class="go"><button id="bNew" disabled>Loading</button><button id="bCont" hidden>Continue</button><button id="bBat">Battles</button><button id="bChap">Chapters</button><button id="bSet">Settings</button></div>
+  <p class="note">About 45 minutes. Best with headphones, a mouse and a keyboard. Bloody battles, war, hunger and mass murder. For adults.</p>
 </section>
 <dialog id="dlg"><div id="dlgIn"></div></dialog>
 <noscript>This game needs JavaScript.</noscript>
-<script src="js/view.js"></script><script src="js/sound.js"></script><script src="js/story.js"></script><script src="js/play.js"></script><script src="js/main.js"></script>
+<script src="js/view.js"></script><script src="js/sound.js"></script><script src="js/story.js"></script><script src="js/play.js"></script><script src="js/main.js"></script><script type="module" src="js/war-shell.js"></script>
 </body>
 </html>

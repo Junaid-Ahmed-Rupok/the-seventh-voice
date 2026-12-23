@@ -1,7 +1,7 @@
 import cv2,numpy as np,sys,os
 from PIL import Image
 O='../out/'; D='/home/claude/the-seventh-voice/assets/'
-GR=dict(dhaka=(1.12,1.05),office=(1.15,.92),train=(1.12,1.0),ruins_day=(1.05,.86),ruins_snow=(1.0,.75),cellar=(1.12,.92),bunker=(1.15,.92),volga=(1.02,.98),archive=(1.15,.85),steppe=(1.05,.8),dugout=(1.1,.95),barisal=(1.08,1.02),museum=(1.35,.9),dhaka_dark=(1.5,.8))
+GR=dict(dhaka=(1.12,1.05),office=(1.15,.92),train=(1.12,1.0),ruins_day=(1.05,.86),ruins_snow=(1.0,.75),cellar=(1.12,.92),bunker=(1.15,.92),volga=(1.02,.98),archive=(1.15,.85),steppe=(1.05,.8),dugout=(1.1,.95),barisal=(1.08,1.02),museum=(1.35,.9),dhaka_dark=(1.5,.8),wolf_yard=(1.25,.9),wolf_hall=(1.12,.92),wolf_room=(1.25,.9),wolf_shadow=(1.15,.9))
 for n in sys.argv[1:]:
     im=cv2.imread(O+n+'.png').astype('f4')/255; z=np.load(O+n+'_z.npy'); z=np.where(z>1e6,1e6,z); h,w=im.shape[:2]
     g,s=GR[n]; im=np.clip(im*g,0,None); im=im/(1+np.maximum(im-.8,0)*.6); l=(im@np.array([.11,.59,.3],'f4'))[...,None]; im=l+(im-l)*s

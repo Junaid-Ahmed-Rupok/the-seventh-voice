@@ -64,3 +64,5 @@ dialog h3{font-weight:900;font-size:1.7em;line-height:1.1;margin-bottom:.5em}dia
 @media(max-width:760px){:root{--lb:3vh}#face{height:44vh;left:-6vw;opacity:0}#face.r{right:-6vw}.withface #box,.withface.fr #box{left:50%;right:auto;transform:translateX(-50%);width:88vw}#face.on{opacity:.92;bottom:20vh}#title{background:linear-gradient(rgba(6,7,9,.45),rgba(6,7,9,.9) 60%)}.fates div{grid-template-columns:1fr;gap:0}.set label{grid-template-columns:1fr 8em}#more{right:0;bottom:-.6em}}
 @media(max-height:460px){html,body{font-size:calc(15px*var(--fs))}.hook{margin:1vh 0}.note{display:none}h1{font-size:17vh}.sub{margin-top:.2em}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+
+.cine{--lb:12vh}.cine.talk #stage::after{opacity:.35}.cine #box{text-align:center;bottom:1.2vh;min-height:0;width:min(60em,92vw)}.cine #more,.cine #watch{display:none}.cine #line{font-size:1.05em}.cine #who{display:inline;margin-right:.5em}
