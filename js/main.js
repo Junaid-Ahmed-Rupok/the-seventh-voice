@@ -38,7 +38,7 @@ async function show(c){quiet();Sound.mus(c.mus);try{await View.show(c.bg,c.cam,c
 async function land(c){if(!ff||!(c.c||c.look||c.watch||c.game||c.battle||c.song||c.end))return;ff=false;const h=held;held=null;View.fx('dim',0);if(h&&!c.battle&&!c.end)await show(h)}
 function skip(){if(ff||B.classList.contains('at-title')||B.classList.contains('in-war')||$('#play').classList.contains('on')||$('#choices').children.length||$('#spots').children.length)return;ff=true;if(adv)adv();if(adv)adv()}
 async function exec(L){const my=run;for(const c of L){if(my!==run)return'stop';if(ff)await land(c);if(my!==run)return'stop';
- if(c.intro)await intro(c);else if(c.n)await say(null,c.n);else if(c.s)await say(c.s,c.t);
+ if(c.intro&&c.role)await intro(c);else if(c.n)await say(null,c.n);else if(c.s)await say(c.s,c.t);
  else if(c.ch!==undefined){View.fx('heart',0);if(!store.ch.includes(c.ch))store.ch.push(c.ch);store.last={k:G.at,v:{...G.v,used}};save();View.fx('dim',.75);await card(c.title,c.sub,false,2200);View.fx('dim',0)}
  else if(c.bg){if(ff)held=c;else await show(c)}
  else if(c.cine!==undefined)B.classList.toggle('cine',!!c.cine);
