@@ -1,6 +1,6 @@
 import json,os,re,gen
 from fix import *
-gen.SAY.clear(); NM.update({'Shama':'ʃˈɑːmɑː','Braun':'bɹˈaʊn','Munich':'mjˈuːnɪk','Baku':'bɑːkˈuː','Heinkels':'hˈaɪnkəlz','Sturmoviks':'ʃtˈʊəmɒvˌɪks','Bavaria':'bəvˈɛəɹiə','Karachi':'kəɹˈɑːʧi','Bangla':'bˈɑːŋlɑː','Ma':'mˈɑː'})
+gen.SAY.clear(); NM.update({'Karl':'kˈɑːɹl',"Karl's":'kˈɑːɹlz',"Shama's":'ʃˈɑːmɑːz','Shama':'ʃˈɑːmɑː','Braun':'bɹˈaʊn','Munich':'mjˈuːnɪk','Baku':'bɑːkˈuː','Heinkels':'hˈaɪnkəlz','Sturmoviks':'ʃtˈʊəmɒvˌɪks','Bavaria':'bəvˈɛəɹiə','Karachi':'kəɹˈɑːʧi','Bangla':'bˈɑːŋlɑː','Ma':'mˈɑː'})
 def P(t,lang,A):
     out=''
     for x in re.split(r'\b('+'|'.join(sorted(map(re.escape,NM),key=len,reverse=True))+r')\b',t):

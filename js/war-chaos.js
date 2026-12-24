@@ -1,0 +1,44 @@
+/* The rest of the war. It never stops because you have stopped: stray shells, tracers, falling walls, men running, aircraft, smoke, noise. */
+import {T,V3,clamp,rnd,pick,Snd} from './war-core.js';
+import {Battle,Soldier} from './war.js';
+const P_=Battle.prototype,off={team:'sov',stray:1};
+P_.ambience=function(dt){const M=this.M,c=this.cam.position;Snd.snowy=!!M.snow;Snd.floor_=M.floor||'snow';
+ if(!M.tongue)Snd.loop('wind','wind',M.wind??(M.snow?.3:.12),M.snow?1:.85);
+ let fire=0;if(this.gfire&&this.gfire.length||(M.smokes||[]).some(s=>s.f)){let n=1e9;for(const f of this.gfire||[])n=Math.min(n,Math.hypot(f.x-c.x,f.z-c.z));for(const s of M.smokes||[])if(s.f)n=Math.min(n,Math.hypot(s.x-c.x,s.z-c.z));fire=.9/(1+Math.pow(n/7,1.4))}Snd.loop('burn','fire',fire,.8);
+ if(this.film){this.farGuns(dt);return}if(M.tongue||M.calm)return;
+ /* three loops of real battle, left, right and all round. They swell with the fight. */
+ let live=0,run=0;for(const m of this.men)if(!m.dead&&m.pos.distanceToSquared(c)<9000){live++;if(m.vel>2.4&&m.pos.distanceToSquared(c)<1300)run++}
+ const heat=this.heat_=(this.heat_??.4)+(clamp(.35+live/26+this.tanks.filter(t=>!t.dead).length*.05,.35,1.15)-(this.heat_??.4))*Math.min(1,dt*.6),w=.5+.5*Math.sin(this.time*.23),d=this.P.deaf>.2?.35:1;
+ Snd.loop('din','din',(.55+.35*w)*heat*d,1,-.45,this.P.deaf>.2?900:16000);Snd.loop('din2','battle',(.75-.35*w)*heat*d,.94,.5,this.P.deaf>.2?900:16000);Snd.loop('guns','guns',.75*d,.9,.1);Snd.loop('boots','boots',Math.min(.5,run*.055)*d,1);
+ this.farGuns(dt);if(this.over||this.time<2)return;this.chaos(dt,heat)};
+P_.farGuns=function(dt){const M=this.M,c=this.cam.position;if(M.tongue||M.calm)return;this.am=(this.am??2)-dt;if(this.am<0){this.am=this.film?rnd(1.4,5):rnd(.9,3.2);const a=rnd(6.28),D=rnd(200,480),p=V3(c.x+Math.cos(a)*D,8,c.z-Math.abs(Math.sin(a))*D);if(Math.random()<.6)Snd.play('boomfar',{p,near:210,v:rnd(.3,.75),rate:rnd(.75,1.05)});else{const n=pick(['mg42far','riflefar','ppshfar']),k=n==='riflefar'?1+Math.random()*3|0:4+Math.random()*10|0;for(let i=0;i<k;i++)Snd.play(n,{p,near:150,v:.34,t:i*(n==='riflefar'?rnd(.5,1):n==='mg42far'?.055:.07)})}}};
+const every=(g,k,dt,a,b)=>{const t=g.ct||(g.ct={});t[k]=(t[k]??rnd(a*.3,b*.6))-dt;if(t[k]>0)return false;t[k]=rnd(a,b);return true};
+/* what earlier attacks left behind */
+P_.scars=function(){const M=this.M,e=this.P.pos,st=!!this.solid,X=(x,z)=>st?clamp(x,-5.6,5.6):x;this.pyre=[];
+ if(!M.tank&&M.models&&M.models.includes('t34')&&!st)for(const[x,z,y]of[[-31,-47,2.4],[34,-58,.7]]){const t=this.tank('t34',x,z,null);t.yaw=y;t.ground(0);t.dead||t.kill(null);t.t=8;this.pyre.push([x,z,1.5])}
+ const n=M.tank?0:st?9:10;for(let i=0;i<n;i++){const own=i%3===0,s=new Soldier(this,own?M.friend:M.foe,own?'kar':'mosin'),x=X(e.x+rnd(-14,14),0),z=st?e.z-rnd(8,95):rnd(-34,-7);s.pos.set(x,this.floor(x,z),z);s.yaw=rnd(6.3);s.job=()=>{};this.men.push(s);s.step(.05);s.dead=true;s.gone=1;const q=this.stats,k=q.t;s.hp=0;s.die(V3(rnd(-1,1),0,rnd(-1,1)),null,false);if(s.wnd>0){s.wnd=0;this.hurtN--}q.t=k}
+ for(const[x,z]of st?[[-5.4,-15],[5.2,-29],[-5.2,-47],[4.9,-68],[-5,-92],[5.2,-112]]:M.tank?[[-20,-34],[26,-52],[-44,-70],[50,-40],[8,-88]]:[[-13,-19],[10,-26],[21,-15],[-24,-30],[2,-42]])this.pyre.push([x,z,1])};
+P_.chaos=function(dt,heat){const P=this.P,M=this.M,F=this.fx,s=!!this.solid,tank=!!M.tank,e=P.pos,k=this.easy?1.5:1,yw=P.yaw,fx=-Math.sin(yw),fz=-Math.cos(yw);
+ if(!this.pyre)this.scars();for(const f of this.pyre)if(!f[3]||this.time>f[3]){f[3]=this.time+7;const n=f[2]>1?3:2;for(let i=0;i<n;i++){(this.gfire||(this.gfire=[])).push({x:f[0]+rnd(-.9,.9)*f[2],z:f[1]+rnd(-.9,.9)*f[2],l:7.6,t:0,old:1,s:f[2]*rnd(.8,1.3)})}}
+ /* shells that were meant for somebody else */
+ if(every(this,'shell',dt,(tank?.5:.75)*k,(tank?1.7:2.3)*k)){let x,z,n=0;do{const a=rnd(-1.25,1.25),D=Math.random()<.5?rnd(tank?26:17,40):rnd(30,tank?120:80),c=Math.cos(a),q=Math.sin(a);x=e.x+(fx*c-fz*q)*D;z=e.z+(fz*c+fx*q)*D;if(s)x=clamp(x,-6.4,6.4)}while(Math.hypot(x-e.x,z-e.z)<(tank?18:15)&&n++<9);if(n<9){const p=V3(x,this.height(x,z)+.1,z),big=rnd(1,1.9);Snd.shell(p,1.45);this.after(1.45,()=>{if(this.over)return;this.explode(p,big,off,.62);if(!s)for(let i=0;i<5;i++)F.add({x:p.x+rnd(-1,1),y:p.y+rnd(1,3),z:p.z+rnd(-1,1),k:Math.random()*4|0,s:1.4,s1:rnd(4,8),life:rnd(4,8),v:V3(rnd(.3,1.4),rnd(1.4,4.2),rnd(-.4,.4)),d:.5,w:1,a:.6,in:.06,c:i%2?[.11,.10,.09]:this.dustc.map(q=>q*.45)});if(s)this.wall(p)});if(Math.random()<.3)for(let i=1;i<4;i++)this.after(1.45+i*rnd(.18,.4),()=>{if(!this.over)this.explode(V3(x+rnd(-9,9)*(s?.4:1),this.height(x,z)+.1,z-rnd(2,12)),rnd(.8,1.4),off,.5)})}}
+ /* big ones on the horizon */
+ if(every(this,'far',dt,.5,1.5)){const a=Math.atan2(fx,fz)+rnd(-1,1),D=rnd(120,230),x=e.x+Math.sin(a)*D,z=e.z+Math.cos(a)*D,y=this.height(x,z);for(let i=0;i<5;i++)F.add({x:x+rnd(-3,3),y:y+rnd(1,5),z:z+rnd(-3,3),k:4+(Math.random()*4|0),s:3,s1:rnd(7,12),life:rnd(.2,.5),add:1,b:2.4});for(let i=0;i<4;i++)F.add({x:x+rnd(-4,4),y:y+3,z,k:Math.random()*4|0,s:4,s1:rnd(12,22),life:rnd(6,10),v:V3(rnd(-1,1),rnd(2,5),0),w:1,a:.62,c:[.14,.13,.12],in:.1});Snd.play('boomfar',{p:V3(x,y,z),near:190,v:rnd(.5,1),rate:rnd(.8,1.1)})}
+ /* somebody else's machine gun, across the sky and across the field */
+ if(every(this,'trace',dt,.35,1.1)){const a=Math.atan2(fx,fz),D=rnd(70,170),o=rnd(-1,1)*90,x=e.x+Math.sin(a)*D+Math.cos(a)*o,z=e.z+Math.cos(a)*D-Math.sin(a)*o,up=Math.random()<.45,A=V3(x,this.height(x,z)+1.4,z),q=pick([[1,.55,.2],[.55,1,.5]]),B=A.clone().add(V3(-Math.cos(a)*Math.sign(o||1)*rnd(90,170),up?rnd(40,90):rnd(0,5),Math.sin(a)*Math.sign(o||1)*rnd(90,170))),n=6+Math.random()*9|0;for(let i=0;i<n;i++)this.after(i*.085,()=>this.tr.add(A,B.clone().add(V3(rnd(-3,3),rnd(-2,2),rnd(-3,3))),q,240,.045,15));for(let i=0;i<n;i++)Snd.play(q[0]===1?'mg42far':'ppshfar',{p:A,near:75,v:.45,t:i*.085})}
+ /* bullets that go past, or nearly */
+ if(!this.pt&&heat>.5&&every(this,'near',dt,1.6*k,5*k)){Snd.whiz();const D=rnd(3,12),a=rnd(-1,1),x=e.x+(fx*Math.cos(a)-fz*Math.sin(a))*D,z=e.z+(fz*Math.cos(a)+fx*Math.sin(a))*D;if(!s||Math.abs(x)<6.8)for(let i=0;i<1+Math.random()*4;i++)this.after(i*.07,()=>{const q=V3(x+rnd(-.6,.6),0,z+i*.5);q.y=this.floor(q.x,q.z)+.02;this.impact(q,V3(0,-1,0),1.2)})}
+ /* men shouting to one another through it */
+ if(every(this,'call',dt,1.3,3.6)){const l=this.men.filter(m=>!m.dead);const m=l.length?pick(l):null;if(m)Snd.man(Math.random()<.8?'shout':'agony',m.pos)}
+ if(every(this,'cries',dt,3.5,8)){const a=rnd(6.28),D=rnd(16,48);Snd.man(pick(['agony','scream','agony']),V3(e.x+Math.cos(a)*D,e.y+1,e.z+Math.sin(a)*D),.8)}
+ /* ash, sparks and paper on the wind */
+ this.as=(this.as||0)+dt*(this.q<.7?7:14);while(this.as>1){this.as--;const c=this.cam.position,x=c.x+rnd(-12,12),z=c.z+rnd(-12,12),hot=Math.random()<.28;F.add({x,y:c.y+rnd(-1,5),z,k:13,s:hot?.022:.03,s1:hot?.01:.03,life:rnd(2,4.5),v:V3(rnd(.4,1.8),rnd(-.5,.5),rnd(-.4,.9)),add:hot?1:0,b:hot?3:1,a:hot?.9:.5,c:hot?undefined:[.10,.095,.09]})}
+ /* smoke rolling over the ground */
+ if(every(this,'smoke',dt,.22,.6)){const a=rnd(-1.3,1.3),D=rnd(16,60),x=e.x+(fx*Math.cos(a)-fz*Math.sin(a))*D,z=e.z+(fz*Math.cos(a)+fx*Math.sin(a))*D,b=M.night?.10:.34;F.add({x,y:this.height(x,z)+rnd(.6,1.8),z,k:Math.random()*4|0,s:1.6,s1:rnd(5,9),life:rnd(4,7),v:V3(rnd(.6,1.8),rnd(.1,.5),rnd(-.3,.6)),w:1,a:.3,in:.25,c:[b,b*.97,b*.94]})}
+ /* aircraft, low, both ways */
+ const air=(M.sky_||[]).filter(k=>/bf109|ju87/.test(k));if(air.length&&!tank&&every(this,'air',dt,17,34))this.flyby(pick(air),1+Math.random()*2|0,{h:rnd(26,60),sp:rnd(96,118),back:380,yaw:s?0:rnd(-.8,.8),life:9,at:V3(e.x+rnd(-14,14),0,e.z-30)});
+ if((M.sky_||[]).includes('he111')&&every(this,'big',dt,30,55))this.flyby('he111',3,{h:rnd(95,130),gap:30,sp:72,back:360,yaw:rnd(-.5,.5),life:14,at:V3(e.x,0,e.z-60)});
+ /* a man runs up from behind to take the place of one who fell */
+ if(this.posts)for(const h of this.posts)if(h.m.dead&&!h.t)h.t=this.time+rnd(6,14);else if(h.t&&this.time>h.t&&this.men.length<40){h.t=0;const o=h.m,x=o.home.x+rnd(-3,3);const n=this.ally(x,o.home.z+rnd(7,10),o.gunk,o.job);n.home=o.home;h.m=n;Snd.man('shout',n.pos)}};
+/* plaster, bricks and window glass come down in the street */
+P_.wall=function(p){const sd=p.x>0?1:-1,x=sd*rnd(7.2,8),z=p.z+rnd(-5,5),y=rnd(3,8),n=this.q<.7?7:14;Snd.play('rubble',{p,near:18,v:1});if(Math.random()<.6)Snd.play('glass',{p,near:14,v:.8,t:rnd(0,.4)});for(let i=0;i<n;i++)this.fx.add({x:x-sd*rnd(0,1.2),y:y+rnd(-1.5,1.5),z:z+rnd(-2,2),k:Math.random()*4|0,s:.7,s1:rnd(2.4,4.4),life:rnd(1.6,3.4),v:V3(-sd*rnd(.6,3),rnd(-3,.6),rnd(-1,1)),d:1.2,a:.6,c:[.62,.57,.5]});this.deb.burst(V3(x-sd*.6,y,z),12,3.4,.12);this.after(.75,()=>{for(let i=0;i<n*.6;i++)this.fx.add({x:x-sd*rnd(1,3),y:.5,z:z+rnd(-2.5,2.5),k:Math.random()*4|0,s:1,s1:rnd(3,5),life:rnd(1.5,3.2),v:V3(-sd*rnd(1,3.4),rnd(.2,1),rnd(-1.4,1.4)),d:1.5,a:.5,c:[.6,.56,.5]})})};

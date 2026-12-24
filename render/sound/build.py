@@ -54,4 +54,5 @@ def eng(rpm,b,g,s,rate):
 loop('v12',eng(2500,3,.594,1,1.25),4.0,96);loop('he',mix(eng(2150,3,.5,2,1.0),eng(2174,3,.5,3,1.01)*.9),4.0,96)
 n=int(4*SR);t=np.arange(n)/SR;ph=2*np.pi*np.cumsum(520*(1+.004*np.sin(2*np.pi*6.1*t)+.0025*flt(R.normal(0,1,n),None,30)*8))/SR
 loop('siren',(sum(a*np.sin(k*ph+k) for k,a in((1,1),(2,.62),(3,.42),(4,.24),(5,.16),(6,.1)))*(1+.25*np.sin(2*np.pi*31*t)))+flt(R.normal(0,1,n),400,2600)*.35,3.0,80)
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'more.py')).read())
 open('/home/claude/the-seventh-voice/js/sfx-list.js','w').write('/* recorded sounds: how many takes of each, or minus the length of a loop. See render/sound */\nwindow.SFX='+json.dumps(idx,separators=(',',':'))+';\n');print(idx)
