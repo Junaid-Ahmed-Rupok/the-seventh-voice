@@ -6,7 +6,7 @@ A war game with a story, played in the browser: on foot, in a tank and in the ai
 
 **Play it:** https://junaid-ahmed-rupok.github.io/the-seventh-voice/
 
-About an hour and a quarter, nine battles, three endings. Best on a laptop with a mouse and headphones; touch controls work on phones held sideways. Bloody, and meant for adults.
+About an hour and a quarter, nine battles, a free flight mode, three endings. Best on a laptop with a mouse and headphones; touch controls work on phones held sideways. Bloody, and meant for adults.
 
 ## Screenshots
 
@@ -20,6 +20,7 @@ Everything below is drawn live in the browser.
 | ![Firing a machine gun at an attack](docs/mg.jpg)<br>**The machine gun.** | ![Street fighting in a ruined city](docs/street.jpg)<br>**The Street.** |
 | ![A fighter chasing an enemy over the Volga](docs/eagles.jpg)<br>**The Eagles.** Fly the fighter. | ![A dive bomber diving on a tank column](docs/stuka.jpg)<br>**The Dive.** Fly the Stuka. |
 | ![Flamethrower in thick jungle](docs/jungle.jpg)<br>**The Green Hell.** Jungle fighting in Bengal. | ![Shama Braun in front of her fighter](docs/airfield.jpg)<br>**The airfield.** Shama Braun. |
+| ![Choosing a Heinkel bomber in the hangar](docs/hangar.jpg)<br>**Choose your aircraft.** | ![Adolf Junaid on the airfield at dusk](docs/junaid.jpg)<br>**Adolf Junaid.** |
 | ![A Panzer IV in the snow](docs/tank.jpg)<br>**The Winter We Won.** Command a tank. | ![Dr Veith under a bunker lamp](docs/bunker.jpg)<br>**The bunker.** Dr Veith. |
 
 ## Controls
@@ -33,6 +34,7 @@ Everything below is drawn live in the browser.
 | Man a gun, take ammunition | E |
 | Destroy a tank | 3 for the anti-tank rifle, hold right mouse to aim, left mouse to fire. Or press E at an anti-tank gun |
 | Tank | W S drive, A D turn, left mouse cannon, Space machine gun, right mouse sight |
+| Choose an aircraft | Before each air battle, or **Aircraft** on the title screen: Messerschmitt Bf 109, Ju 87 Stuka, Heinkel He 111, or a captured Yak-1 or Il-2 |
 | Aircraft | Mouse steers, W S power, A D roll, left mouse guns, right mouse zoom or bomb sight |
 | Bombs and rockets | G |
 | Dive brakes, rear gun | E, C |

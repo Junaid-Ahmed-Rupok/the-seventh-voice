@@ -1,7 +1,7 @@
 /* Who is in each scene, what they are doing, and where the cameras stand.
    Positions are metres. "fig" picks one of the marks saved with the set. */
 export const CAST={
- veith:{},emil:{},off1:{},off2:{},him:{back:1,hands:'back'},hitler:{m:'him',back:1,hands:'back'},vera:{f:1},girl:{f:1},shama:{f:1},shamaw:{f:1},junaid:{back:1},misha:{},karim:{},ger:{},ger2:{},sov:{},sov2:{},gerw:{},sovw:{},
+ veith:{},emil:{},off1:{},off2:{},him:{back:1,hands:'back'},hitler:{m:'him',back:1,hands:'back'},vera:{f:1},girl:{f:1},shama:{f:1},shamaw:{f:1},junaidv:{},junaid:{back:1},misha:{},karim:{},ger:{},ger2:{},sov:{},sov2:{},gerw:{},sovw:{},
 };
 const lie=(g,k,n,x,z,w,d,S)=>{for(let i=0;i<n;i++){const s=new S(g,k,k[0]==='g'?'kar':'mosin');const px=x+(Math.random()-.5)*w,pz=z+(Math.random()-.5)*d;s.pos.set(px,g.height(px,pz),pz);s.yaw=Math.random()*6.3;s.job=()=>{};g.men.push(s);s.step(.05);s.hurt(900,{x:Math.random()-.5,y:0,z:Math.random()-.5,dot(v){return this.x*v.x+this.z*v.z},clone(){return new v3(this.x,0,this.z)}},null)}};
 import {T,V3 as v3f} from './war-core.js';const v3=function(x,y,z){return v3f(x,y,z)};
@@ -35,6 +35,6 @@ export const FILM={
  dugout2:{set:'dugout',cast:[{who:'veith',p:[.42,0,-1.95],r:-.12,clip:'idle',talk:'calm',keep:1},{who:'emil',p:[-1.05,0,-1.05],r:.9,clip:'crouch',keep:1}],move:[.1,.02,.2]},
  archive:{set:'archive',cast:[{who:'veith',fig:0,p:[-.55,0,-4.2],r:.15,clip:'idle',talk:'present'}],move:[.1,.03,1.2]},
  museum:{set:'museum',cast:[{who:'girl',fig:0,h:1,clip:'fidle',look:[1,1.7,-5.9]},{who:'shamaw',as:'shama',p:[-.95,0,-3.0],r:2.6,clip:'flisten',look:'girl'}],ex:1.25,move:[.3,.03,.6]},
- dhaka:{set:'dhaka',cast:[{who:'shama',p:[-1.5,0,-1.35],r:.6,clip:'fidle'}],eye:[.2,1.62,1.2],ex:1.25,fill:.5,move:[.2,.02,.35]},
+ dhaka:{set:'dhaka',cast:[{who:'shama',p:[-1.5,0,-1.35],r:.6,clip:'fidle'}],eye:[.2,1.62,1.2],ex:1.25,fill:1.2,move:[.2,.02,.35]},
  dhaka_dark:{set:'dhaka_dark',cast:[],ex:1.5,move:[.2,.02,.35]},
 };
