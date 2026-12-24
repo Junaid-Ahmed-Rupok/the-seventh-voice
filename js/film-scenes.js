@@ -25,8 +25,8 @@ export const FILM={
 
  wolf_yard:{set:'wolf_yard',guns:1,cast:[{who:'ger',fig:0,clip:'idle2',gun:'kar'},{who:'ger2',fig:1,clip:'idle',gun:'kar'},{who:'veith',fig:2,clip:'look',look:'none'}],move:[.5,.05,1.4],ex:1.05,back:[.008,.013,.024],fog:[.012,.018,.03,.018]},
  wolf_hall:{set:'wolf_hall',guns:1,cast:[{who:'ger',fig:0,clip:'idle2',gun:'kar',r:.9},{who:'ger2',fig:1,clip:'idle',gun:'kar',r:-.9},{who:'veith',p:[.42,0,-1.4],r:3.14159,clip:'walk2',v:.82,look:'none',keep:1}],move:[.05,.02,2.6],ex:1.15,shots:['home']},
- wolf_room:{set:'wolf_room',cast:[{who:'hitler',fig:0,clip:'idle2'},{who:'off1',fig:1,clip:'idle',look:'hitler'},{who:'off2',fig:2,clip:'idle2',look:'hitler'},{who:'emil',fig:3,clip:'idle'}],move:[.45,.02,.7],shots:['home']},
- wolf_shadow:{set:'wolf_shadow',cast:[{who:'hitler',fig:0,clip:'idle2'}],move:[.3,.02,.6],shots:['home']},
+ wolf_room:{set:'wolf_room',banners:[[-3.05,1.55,.78,1.75,.10],[3.05,1.55,.78,1.75,.10]],cast:[{who:'hitler',fig:0,clip:'idle2'},{who:'off1',fig:1,clip:'idle',look:'hitler'},{who:'off2',fig:2,clip:'idle2',look:'hitler'},{who:'emil',fig:3,clip:'idle'}],move:[.45,.02,.7],shots:['home']},
+ wolf_shadow:{set:'wolf_shadow',banners:[[2.62,1.62,.8,1.8,.05]],cast:[{who:'hitler',fig:0,clip:'idle2'}],move:[.3,.02,.6],shots:['home']},
  office:{set:'office',cast:[{who:'veith',fig:0,clip:'idle2',listen:'nod'},{who:'off1',fig:1,clip:'wait',look:'veith'}],move:[.35,.03,.7]},
  cellar:{set:'cellar',cast:[{who:'vera',fig:0,r:.15,clip:'fbreathe',mood:1},{who:'misha',fig:1,r:2.6,h:1,clip:'idle',look:'vera'},{who:'emil',p:[1.2,0,-1.9],r:2.75,clip:'breathe',look:'vera'}],ex:1.5,fill:.55,move:[.2,.03,.6],eye:[.35,1.5,.6]},
  bunker:{set:'bunker',cast:[{who:'veith',fig:0,r:.1,clip:'think',talk:'calm'},{who:'off2',fig:1,r:.6,clip:'idle2',look:[0,1,-2.2]},{who:'off1',p:[-1.75,0,-3.1],r:-.9,clip:'wait',look:[0,1,-2.2]}],move:[.25,.03,.5]},
