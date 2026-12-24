@@ -53,7 +53,7 @@ Then open http://localhost:8000. Opening `index.html` directly won't work, becau
 - **Motion capture.** People walk, talk, listen and sit with captured movement, plus blinking and mouth shapes that follow the text.
 - **The lens.** `js/post.js` adds ambient occlusion, depth of field, bloom, a film tone curve, colour grading and grain.
 - **Battles.** `js/war*.js` is the combat engine: soldiers, tanks, guns, explosions and four battles, drawn with three.js.
-- **Sound.** `js/sound.js` creates the music and effects in the browser. 251 spoken lines and the battlefield shouts are recorded clips in `assets/voice`, played by `js/voice.js`, which also drives the actors' mouths. They are computer voices, made with the scripts in `render/voice`.
+- **Sound.** `js/sound.js` creates the music and effects in the browser. 253 spoken lines and the battlefield shouts are recorded clips in `assets/voice`, played by `js/voice.js`, which also drives the actors' mouths. They are computer voices, made with the scripts in `render/voice`.
 - **Script.** `js/story.js` holds the whole story. Edit the text there to change it.
 
 The tools that build the sets, people and maps are in `render/`. There is no server and no paid service. On a computer without WebGL 2, or with `?simple` added to the address, the game uses still pictures for the cutscenes.

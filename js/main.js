@@ -38,7 +38,7 @@ async function show(c){quiet();Sound.mus(c.mus);try{await View.show(c.bg,c.cam,c
 async function land(c){if(!ff||!(c.c||c.look||c.watch||c.game||c.battle||c.song||c.end))return;ff=false;const h=held;held=null;View.fx('dim',0);if(h&&!c.battle&&!c.end)await show(h)}
 function skip(){if(ff||B.classList.contains('at-title')||B.classList.contains('in-war')||$('#play').classList.contains('on')||$('#choices').children.length||$('#spots').children.length)return;ff=true;if(adv)adv();if(adv)adv()}
 async function exec(L){const my=run;for(const c of L){if(my!==run)return'stop';if(ff)await land(c);if(my!==run)return'stop';
- if(c.n)await say(null,c.n);else if(c.s)await say(c.s,c.t);
+ if(c.intro)await intro(c);else if(c.n)await say(null,c.n);else if(c.s)await say(c.s,c.t);
  else if(c.ch!==undefined){View.fx('heart',0);if(!store.ch.includes(c.ch))store.ch.push(c.ch);store.last={k:G.at,v:{...G.v,used}};save();View.fx('dim',.75);await card(c.title,c.sub,false,2200);View.fx('dim',0)}
  else if(c.bg){if(ff)held=c;else await show(c)}
  else if(c.cine!==undefined)B.classList.toggle('cine',!!c.cine);
@@ -53,6 +53,8 @@ async function exec(L){const my=run;for(const c of L){if(my!==run)return'stop';i
  else if(c.rec){if(c.rec==='karim')Sound.sfx('tick')}
  else if(c.spend){used=Math.min(7,used+1);G.v.used=used;drawWatch()}
  else if(c.end)return'end:'+c.end}}
+/* a character's first entrance: portrait, name, who they are, in Junaid's words */
+async function intro(c){if(ff){log.push(['',c.n]);return}const p=PEOPLE[c.intro],k=$('#card'),FU=window.FilmUnit,live=View.live&&View.live()&&FU&&FU.actor&&FU.actor(c.intro);const src=`assets/people/${c.intro==='junaid'?'junaid_dhaka':p.img}.webp`;if(!live){const i=new Image;i.src=src;await Promise.race([i.decode().catch(()=>{}),wait(3000)])}k.className='who'+(live?' live':'');k.innerHTML=(live?'':`<img src="${src}" alt="">`)+`<div><b>${esc(p.name)}</b><span>${esc(c.role)}</span></div>`;await wait(60);k.classList.add('on');if(FU)FU.pin=live?c.intro:null;await say(null,c.n);if(FU)FU.pin=null;k.classList.remove('on');quiet();await wait(650);if(!k.classList.contains('on'))k.className=''}
 const retry=c=>new Promise(r=>{dialog(`<h3>The scene didn\u2019t load</h3><p>Check your connection and try again.</p><div class="row"><button class="btn main" id="rt">Try again</button></div>`,true);$('#rt').onclick=async()=>{$('#dlg').close();try{await View.show(c.bg,c.cam)}catch(e){await retry(c)}r()}});
 function fallback(n){if(!View.ok){B.classList.add('nogl');$('#fallback').style.backgroundImage=`url(assets/scenes/${n}.webp)`}}
 async function play(k,v){const my=++run;ff=false;held=null;Voice.stop();if(!window.stageReady)await Promise.race([new Promise(r=>addEventListener('stageready',r,{once:true})),wait(6000)]);G.v=Object.assign({},v);used=G.v.used||0;drawWatch();log=[];B.classList.remove('at-title','talk','cine');$('#choices').innerHTML='';$('#spots').innerHTML='';$('#box').hidden=true;document.querySelector('#play').innerHTML='';$('#play').classList.remove('on');Sound.init();View.fx('heart',0);View.fx('lift',0);View.fog=1;View.push(0);Sound.tune(null);

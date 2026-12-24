@@ -1,9 +1,13 @@
 /* The Seventh Voice: Stalingrad. Story script.
-   Commands: ch card bg cine n(arration) s(peech) c(hoice) look game battle watch if go set mus sfx fx rec end */
+   Commands: intro ch card bg cine n(arration) s(peech) c(hoice) look game battle watch if go set mus sfx fx rec end */
 (function(){
 const n=(...t)=>t.map(x=>({n:x})), s=(w,...t)=>t.map(x=>({s:w,t:x})), F=a=>a.flat(Infinity);
 const S={};
 S.prologue=F([
+{bg:'dhaka',mus:'rain',cam:'in',d:.1},
+{intro:'junaid',role:'Mathematician. Dhaka, 2047.',n:"My name is Adolf Junaid. I'm a mathematician, from Dhaka. I built a machine that answers one question: what if? And no, I wasn't named after him."},
+{intro:'shama',role:'Physicist. His oldest friend.',n:"This is Shama Braun. Her mother is from Dhaka, her father from Munich. She checks everything I build, and she is the only person I have never managed to lie to."},
+{fx:'whiteout'},
 {ch:0,title:'The Ridge',sub:'The Don, August 1942'},
 {cine:1},{bg:'title',mus:'war',cam:'in',d:.1},
 n("Stalingrad. Nearly two million people were killed, wounded or captured for this city.","I was born fifty-six years after it. I know how it ends."),
@@ -21,7 +25,7 @@ n("It's only then, in the quiet, that I notice. He called me Professor. I never 
 S.ch1=F([
 {ch:1,title:'The Question',sub:'Dhaka, 2047. Nine days earlier.'},
 {bg:'dhaka',mus:'rain',cam:'in'},
-n("I built a machine called CHRONOS. You ask it one thing: what if? My last model chose where the rescue boats would go. It left out one island, Char Alo. 312 people."),
+n("I built CHRONOS because of a mistake. My last model chose where the rescue boats would go. It left out one island, Char Alo. 312 people."),
 s('shama',"You're still working? You hum when you work, Junaid. You stop when you lie."),
 s('shama',"Our sponsor called again. He asked me about the humming. Isn't that a strange thing for him to know?"),
 n("One recording of my grandfather survives. He chose my name. Nobody ever understood why."),
@@ -350,7 +354,7 @@ s('junaid',"Karim. It's Karim. I was named after my grandfather.")
 ]);
 window.STORY=S;
 window.PEOPLE={
- junaid:{name:'Junaid',img:'junaid'},veith:{name:'Dr Konrad Veith',img:'veith'},hitler:{name:'Adolf Hitler'},emil:{name:'Emil Brandt',img:'emil'},vera:{name:'Vera Orlova',img:'vera'},misha:{name:'Misha'},shama:{name:'Shama',img:'shama'},
+ junaid:{name:'Adolf Junaid',img:'junaid'},veith:{name:'Dr Konrad Veith',img:'veith'},hitler:{name:'Adolf Hitler'},emil:{name:'Emil Brandt',img:'emil'},vera:{name:'Vera Orlova',img:'vera'},misha:{name:'Misha'},shama:{name:'Shama Braun',img:'shama'},
  karim:{name:'Karim, on an old recording'},sys:{name:'CHRONOS'},girl:{name:'A schoolgirl'},teacher:{name:'Her teacher'}};
 window.ENDINGS={
  victory:{t:'The Victory',d:'You broke the Soviet Union. You were the seventh of you to do it.',q:'Every branch of history has an archive. This is yours.'},
