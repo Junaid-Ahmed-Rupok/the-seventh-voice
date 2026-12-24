@@ -53,7 +53,7 @@ Then open http://localhost:8000. Opening `index.html` directly won't work, becau
 - **Motion capture.** People walk, talk, listen and sit with captured movement, plus blinking and mouth shapes that follow the text.
 - **The lens.** `js/post.js` adds ambient occlusion, depth of field, bloom, a film tone curve, colour grading and grain.
 - **Battles.** `js/war*.js` is the combat engine: soldiers, tanks, guns, explosions and four battles, drawn with three.js.
-- **Sound.** `js/sound.js` creates all music and sound in the browser. There are no audio files.
+- **Sound.** `js/sound.js` creates the music and effects in the browser. 251 spoken lines and the battlefield shouts are recorded clips in `assets/voice`, played by `js/voice.js`, which also drives the actors' mouths. They are computer voices, made with the scripts in `render/voice`.
 - **Script.** `js/story.js` holds the whole story. Edit the text there to change it.
 
 The tools that build the sets, people and maps are in `render/`. There is no server and no paid service. On a computer without WebGL 2, or with `?simple` added to the address, the game uses still pictures for the cutscenes.
@@ -67,6 +67,7 @@ The Soviet Union won at Stalingrad. In this game, the winter in which it loses i
 - Story concept: Junaid Ahmed Rupok
 - [three.js](https://threejs.org) and [three-mesh-bvh](https://github.com/gkjohnson/three-mesh-bvh) (MIT)
 - People and motion capture: [Microsoft Rocketbox Avatar Library](https://github.com/microsoft/Microsoft-Rocketbox) (MIT, © 2020 Microsoft), with period uniforms, helmets and webbing added
+- Voices, all synthetic: [Kokoro](https://github.com/thewh1teagle/kokoro-onnx) (Apache 2.0); German and Russian shouts by [Piper](https://github.com/rhasspy/piper) voices Thorsten, Denis and Dmitri (CC0) and Karlsson (M-AILABS); Bangla by [Mimic 3](https://github.com/MycroftAI/mimic3-voices), trained on Google's open Bengali recordings. No real person's voice is imitated
 - Coastlines on the maps: Natural Earth (public domain), through [world-atlas](https://github.com/topojson/world-atlas)
 - Human base mesh: [MakeHuman / MPFB](https://github.com/makehumancommunity) (CC0)
 - Chronograph Watch, from [Khronos glTF Sample Assets](https://github.com/KhronosGroup/glTF-Sample-Assets) (CC BY 4.0), lighting and scale changed

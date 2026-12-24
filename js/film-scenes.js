@@ -27,6 +27,7 @@ export const FILM={
  bunker:{set:'bunker',cast:[{who:'veith',fig:0,r:.1,clip:'think',talk:'calm'},{who:'off2',fig:1,r:.6,clip:'idle2',look:[0,1,-2.2]},{who:'off1',p:[-1.75,0,-3.1],r:-.9,clip:'wait',look:[0,1,-2.2]}],move:[.25,.03,.5]},
  train:{set:'train',cast:[{who:'emil',p:[.86,-.07,-.42],r:-1.15,clip:'sitb',talk:'sit',listen:'sitb'},{who:'ger2',p:[-.98,-.07,-.55],r:1.45,clip:'sitb',t:3,look:'none'}],move:[.12,.02,.25],ex:1.5,fill:.4,back:[.05,.022,.016]},
  dugout:{set:'dugout',cast:[{who:'emil',p:[-1.05,0,-1.05],r:.9,clip:'crouch',keep:1}],move:[.1,.02,.2]},
+ dugout2:{set:'dugout',cast:[{who:'veith',p:[.42,0,-1.95],r:-.12,clip:'idle',talk:'calm',keep:1},{who:'emil',p:[-1.05,0,-1.05],r:.9,clip:'crouch',keep:1}],move:[.1,.02,.2]},
  archive:{set:'archive',cast:[{who:'veith',fig:0,p:[-.55,0,-4.2],r:.15,clip:'idle',talk:'present'}],move:[.1,.03,1.2]},
  museum:{set:'museum',cast:[{who:'girl',fig:0,h:1,clip:'fidle',look:[1,1.7,-5.9]},{who:'teacher',p:[-.95,0,-3.0],r:2.6,clip:'flisten',look:'girl'}],ex:1.25,move:[.3,.03,.6]},
  dhaka:{set:'dhaka',cast:[{who:'shama',p:[-1.5,0,-1.35],r:.6,clip:'fidle'}],eye:[.2,1.62,1.2],ex:1.25,fill:.5,move:[.2,.02,.35]},

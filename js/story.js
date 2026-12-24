@@ -12,7 +12,10 @@ s('emil',"You! No papers, no unit? Then you're ours. Take the rifle, Professor!"
 {battle:'ridge'},
 {bg:'ridge',mus:'winter',cam:'drift'},
 {if:'kills',then:n("I counted. I can't not. {kills} of them, by me.")},
-s('emil',"First one's the worst. That's what they told me. It isn't true. Where did you even come from?")
+s('emil',"First one's the worst. That's what they told me. It isn't true."),
+n("The wounded go on calling until about three. German first, then Russian, then only one word, and it's the same word in both."),
+n("It's only then, in the quiet, that I notice. He called me Professor. I never told him what I was."),
+{fx:'heart'}
 ]);
 
 S.ch1=F([
@@ -20,6 +23,7 @@ S.ch1=F([
 {bg:'dhaka',mus:'rain',cam:'in'},
 n("I built a machine called CHRONOS. You ask it one thing: what if? My last model chose where the rescue boats would go. It left out one island, Char Alo. 312 people."),
 s('shama',"You're still working? You hum when you work, Junaid. You stop when you lie."),
+s('shama',"Our sponsor called again. He asked me about the humming. Isn't that a strange thing for him to know?"),
 n("One recording of my grandfather survives. He chose my name. Nobody ever understood why."),
 {rec:'karim'},
 s('karim',"ওই আদল্ফ না রে। আরেকজন ছিল।\n(Not that Adolf. There was another one.)"),
@@ -28,7 +32,7 @@ s('sys',"> WHAT IF I HAD CHOSEN DIFFERENTLY"),
 {fx:'whiteout'},
 {bg:'office',mus:'dread',cam:'in'},
 {card:'Army headquarters, late August 1942'},
-s('veith',"Dr Konrad Veith. In that trench you told people what would happen at Dieppe. Nine days later, it happened. How?"),
+s('veith',"Dr Konrad Veith. In that trench you told people what would happen at Dieppe. Then it happened. How?"),
 {c:[
  {t:'"I\'m a mathematician. I see patterns."',set:{veith:1},r:F([s('veith',"Patterns have error bars, Herr Junaid. You had none. That is memory.")])},
  {t:'"I read it in a history book."',set:{veith:2},r:F([s('veith',"Do you know, I almost believe you. You look at us the way one looks at a photograph.")])},
@@ -60,6 +64,7 @@ s('hitler',"This city. How long?"),
 n("I look at the map. A million people are standing on it, in pins."),
 s('junaid',"You don't take it."),
 {fx:'boom'},
+s('hitler',"Veith said you would say that. The same words. He wrote them down for me on Sunday."),
 n("The shadow on the wall doesn't move. The man in front of it does, a little, like something under a cloth."),
 s('hitler',"He has seen the war in a book, and one hill. Send him to the city. Let him see that."),
 s('hitler',"If he is a prophet, he will live."),
@@ -106,6 +111,14 @@ n("Vera Orlova. She taught music upstairs. The boy is Misha. He isn't hers. She 
  {x:.73,y:.68,l:'Stove',d:["Burning the legs of school desks. There are names carved in them."]}
 ],need:1,prompt:'Wait for the shelling to stop'},
 s('vera',"They took my father in thirty-seven, for a joke. I'm not here for Stalin. I'm here because this is my street."),
+s('misha',"You're late. Last time you came in the morning."),
+s('junaid',"I've never been here before."),
+s('misha',"You say that every time. You let me hold the watch, and then everything goes white, and you forget. I don't forget. I was holding it."),
+s('vera',"He has a fever. He says things."),
+s('misha',"Six times. You asked me to keep this."),
+n("He takes a folded page out of the piano. It's my paper. It's my handwriting. I have never seen it before in my life."),
+{fx:'heart'},
+n("\u201cDo not tell Veith about the bridge. I told him.\u201d Then my own initial, pressed so hard that it tore the page."),
 {watch:'vera',intro:"One question about Vera Orlova. True, and final.",
  a:"ORLOVA, VERA. Teacher of music. Listed among the living, Stalingrad district, March 1943."},
 {c:[
@@ -116,16 +129,17 @@ s('vera',"They took my father in thirty-seven, for a joke. I'm not here for Stal
 S.ch4=F([
 {ch:5,title:'The Map',sub:'Sixth Army sector, 18 November 1942'},
 {bg:'bunker',mus:'dread',cam:'in'},
-s('veith',"You lived. He was pleased. Now earn it. The army has said three more days for sixty days. How does it end?"),
-n("They're all looking at the middle. I pick up the chalk."),
+s('veith',"You lived. I was sure you would. Now earn it. The army has said three more days for sixty days. How does it end?"),
+n("The page is folded inside my glove. They're all looking at the middle of the map. I pick up the chalk."),
 {game:'map'},
 n("Two thin lines of frozen men, with nothing behind them. One bridge. At dawn a million soldiers will come out of the fog and close on it like a pair of hands."),
 n("And I can see the answer. Move the armour tonight. Let them come, and shut the door behind them. The Soviet Union would not lose a battle. It would lose the war."),
 s('veith',"You've stopped humming."),
 {fx:'heart'},
+n("The page says don't tell him. It doesn't say why. I am a mathematician. I have never in my life been able to leave a why alone."),
 s('sys',"> WHAT IF"),
 n("CHRONOS doesn't show you a picture. It makes you live there."),
-{c:[{t:'Ask it. "What if I tell them?"',set:{whatif:1},r:[]}]},{spend:1},
+{c:[{t:'Ask the watch. "What if I tell him?"',set:{whatif:1},r:[]}]},{spend:1},
 {fx:'whiteout'}
 ]);
 
@@ -148,12 +162,20 @@ s('veith',"You asked what happens next. Nobody asks that. Come, it's your work a
 {look:[
  {x:.75,y:.86,l:'The card box',d:["A punched card for each household. Column nine is a single hole: FEED, or DO NOT FEED."]},
  {x:.53,y:.9,l:'The plan',d:["Typed in 1941, before the first shot. It needed only one thing: that we should win. It has a number in it. Thirty million."]},
+ {x:.62,y:.62,l:'An open drawer',set:{drawer:1},d:["Six notebooks, side by side. The same make as mine. The same coffee ring on the third one.","I open them all at the last page. Six times, in my own handwriting, the same word. Return."]},
  {x:.4,y:.95,l:'A list on top',set:{list:1},d:["ORLOVA, VERA. Music teacher. Column nine.","Under her name, in another hand: one child, not hers."]}
-],need:2,prompt:'Look at what you won'},
+],need:3,prompt:'Look at what you won'},
 {c:[
- {t:'"I didn\'t know."',r:F([s('veith',"Of course you did. You've been counting since August.")])},
+ {t:'"I didn\'t know."',r:F([s('veith',"Of course you did. You always say that here. You are usually standing a little to the left.")])},
  {t:'"Take her name off."',set:{vera:1},r:F([s('veith',"My dear Adolf. It isn't a list of names. It's a list of everyone.")])},
  {t:'Tear up the card.',set:{tore:1},r:F([n("It makes a very small sound. Veith opens a drawer and shows me the duplicate.")])}]},
+{fx:'heart'},
+n("He turns back his cuff. On his wrist is my watch. The same seven marks. All seven are dark."),
+s('veith',"You built CHRONOS. I paid for it. I was your sponsor, Junaid. I used to ring your office and ask your friend whether you still hummed."),
+s('junaid',"You're from Dhaka?"),
+s('veith',"From Munich. Twenty forty-seven, like you. My great-grandfather froze to death in Stalingrad. I grew up in his empty chair."),
+s('veith',"The machine will not tell me where the door is. It only tells a man with a conscience. So I bring you. You always suffer, and you always tell me. You are my seventh."),
+n("Six of me stood here. Six of me pressed Return, and forgot, and picked up the chalk again."),
 {fx:'dim'},
 {bg:'dhaka_dark',mus:'void',cam:'drift'},
 {card:'Dhaka, 2047'},
@@ -163,7 +185,8 @@ n("I press play on the recorder."),
 {rec:'silence'},
 n("Nothing. There was never a boy in Barisal who lived long enough to be anyone's grandfather."),
 s('sys',"> END OF BRANCH. RETURN?"),
-{c:[{t:'Return.',r:[]}]},
+n("Return, and I forget. That is how he keeps me. But the boy was holding the watch, and the boy remembers."),
+{c:[{t:'Close your fist around the watch. Return.',r:[]}]},
 {fx:'whiteout'}
 ]);
 
@@ -172,14 +195,15 @@ S.ch6=F([
 {bg:'bunker',mus:'heart',cam:'in'},
 n("Chalk in my hand. The lamp hasn't finished swinging. Eleven seconds have passed."),
 s('veith',"You've gone grey, Herr Junaid. What did you see?"),
-n("He's right in front of me, and he's asking politely. This time nobody can tell me what happens if."),
+n("I remember. All of it. The drawer. The seven dark marks. He has no questions left, and he doesn't know that I know."),
+n("He's right in front of me, and he's asking politely. For him, this is the last time too."),
 {c:[
  {t:'Tell him the truth.',set:{path:'truth'},go:'truth'},
  {t:'Lie. Send the armour to the wrong place.',set:{path:'lie'},go:'lie'},
  {t:'Put down the chalk. "I don\'t know."',set:{path:'silence'},go:'silence'}]}
 ]);
 S.truth=F([
-n("I tell myself the machine might be mistaken. I tell myself there'll be time, later, to be good."),
+n("I tell myself that knowing makes it different. I tell myself there'll be time, later, to be good. I expect the other six told themselves the same."),
 s('junaid',"The north flank. And the south. Dawn."),
 {fx:'boom'},
 {bg:'after',mus:'void',cam:'drift'},
@@ -187,22 +211,24 @@ n("It isn't mistaken."),
 n("You have seen this part already. It takes four months. Everyone is very kind to me."),
 {bg:'archive',mus:'archive',cam:'in'},
 n("On the last day I go down to the archive by myself and find the drawer. It isn't locked. Nobody imagined it would need to be."),
-n("ORLOVA, VERA. One child, not hers. I hold the card until the lights go off, row by row, all the way back."),
+n("ORLOVA, VERA. One child, not hers. Beside it, a seventh notebook. Mine."),
+n("The lights go off, row by row, all the way back. In the last of the light Dr Veith takes out a new one. He writes a number on the cover. Eight."),
 {end:'victory'}
 ]);
 S.lie=F([
-n("I look at the map, and I hum."),
+n("You hum when you work. You stop when you lie. He asked her that on the telephone, a hundred years from now. So I look at the map, and I hum."),
 s('junaid',"The centre. They'll come straight across the river, into the factories. Bring the armour in close. All of it."),
 n("He watches my mouth. He's a scholar of language. He listens to the tune."),
-{if:'veith>2',then:F([s('veith',"You're humming. Good. You only stop when you lie."),n("I taught him that myself, one clever answer at a time. Tonight it saves two hundred thousand people from my help.")]),
- else:F([s('veith',"\u2026Very well. The centre."),n("He doesn't quite believe me. He does it anyway. Men like him can forgive anything except having waited too long.")])},
+{if:'veith>2',then:F([s('veith',"You're humming. Good. You only stop when you lie."),n("Shama's joke. He carried it across a century as a weapon. Tonight I hand it back to him, point first.")]),
+ else:F([s('veith',"\u2026Very well. The centre."),n("He doesn't quite believe me. But I'm humming, and he paid a great deal of money to know what that means.")])},
 {go:'pocket'}
 ]);
 S.silence=F([
 s('junaid',"I don't know."),
-s('veith',"You always know."),
-s('junaid',"I know. I'm learning not to."),
-n("He takes my chalk away as if it were a weapon. By morning I'm not an adviser any more. I'm a man in a hole with a borrowed blanket, like everyone else."),
+s('veith',"You always know. Six times you knew."),
+n("He hears it a moment after I do. He has never said that number to me. Not in this room."),
+s('junaid',"Six, Dr Veith?"),
+n("His face goes very still. Then he takes my chalk away, as if it were a weapon. By morning I'm not an adviser any more. I'm a man in a hole with a borrowed blanket, like everyone else."),
 {set:{demoted:1}},{go:'pocket'}
 ]);
 
@@ -210,7 +236,7 @@ S.pocket=F([
 {ch:8,title:'The Cauldron',sub:'January 1943'},
 {bg:'ruins_snow',mus:'winter',cam:'in'},
 n("On the twenty-third the hands closed. A quarter of a million men inside. Thirty degrees below. The bread is two slices, then one, then a rumour."),
-{if:'demoted',else:n("Veith flew out on the second of December. He shook my hand first. He said the next plane would have a seat for me. He may even have believed it.")},
+n("There was a seat for Dr Veith on a plane out. He gave it to a wounded colonel. Everyone called it noble. I know what he's really staying for. I keep my sleeve pulled down over it."),
 {if:'kills',then:n("{kills}. I still have the number. I say it to each man I step over.")},
 s('emil',"Professor. I can get the wireless working. I need an hour, and nobody shooting at me."),
 {if:'emil>1',then:s('emil',"I stopped writing to her about sunsets, by the way. I wrote what I saw. I don't think they let it through. But I wrote it."),else:s('emil',"I keep writing to her. Nobody's collecting letters. I just like how it starts. \u201cDear Mama.\u201d")},
@@ -224,6 +250,13 @@ s('emil',"Professor. I can get the wireless working. I need an hour, and nobody 
    s('junaid',"I know."),
    s('vera',"There's a crossing below the mill. The ice will hold one person, or two thin ones. I'm not saying it to you. I'm saying it to the piano.")])},
  {t:'Stay with Emil and the wireless.',set:{emil:1},r:F([n("We sit with our backs against the set, because it's the only warm thing in the city.")])}]},
+s('emil',"There's something I have to show you. Dr Veith gave it to me in July."),
+n("A photograph. Me, at my desk in Dhaka. On the back, in neat ink: Arrives ninth of August. Hums. Keep him alive."),
+s('junaid',"You knew. From the first day, in that trench."),
+s('emil',"One week of leave for every month you lived. That was the price. I never took it, Professor. I want you to know that. I never took one day."),
+{c:[
+ {t:'"You called me Professor."',set:{emil:1},r:F([s('emil',"I know. I lay awake all that night, hoping you hadn't noticed."),n("He burns the photograph to warm the batteries. It's the first warm thing either of us has done for days.")])},
+ {t:'Say nothing. Hold out your hand for the photograph.',r:F([n("My own face, a hundred years away, looking up as if somebody had just come into the room. Somebody had.")])}]},
 {watch:'misha',intro:"One question about Misha. He never told us his last name. The archive may still know him.",
  a:"UNKNOWN BOY, called MISHA. Children's home No. 4, spring 1943. Later: pianist."},
 {if:'vera>3',then:F([n("Before I leave, Vera puts a folded page in my pocket. Names. The staircase, the school, the street. Forty-one of them, in small, careful handwriting."),s('vera',"You have a wireless. We don't."),{set:{names:1}}]),
@@ -242,6 +275,7 @@ s('emil',"That's\u2026 is that India? How is that India? The sky must be made of
 n("A schoolmaster has left his radio on a tea stall. A boy of seven, very thin, puts his ear against it, because it is speaking his language from a place he can't picture."),
 {bg:'dugout',mus:'radio',cam:'in'},
 s('junaid',"এই কথাগুলো আমার নয়। আমি শুধু সপ্তম কণ্ঠ।\n(These words are not mine. I am only the seventh voice.)"),
+n("Six of me never got this far. Six voices, and not one of them ever left that bunker."),
 n("I read the forty-one names. Then the village with sixteen chimneys, and the date."),
 {if:'drew',then:n("I still have the drawing. I describe it, line by line. Sixteen lines."),else:n("I don't know the village's name. I say that too.")},
 n("Then I do the only useful thing I've ever done with a poem. I put a warning in it, and I sing."),
@@ -257,6 +291,30 @@ n("The song has always ended the same way: \u201cআমি দূরের ম�
    n("I sing the last line the way it has always been sung. The set goes quiet."),
    s('emil',"You didn't say who you were."),
    s('junaid',"They'll know somebody was here. That's enough to be getting on with.")])}]},
+{bg:'dugout2',mus:'dread',cam:'in'},
+s('veith',"That was very moving. Now give me the watch."),
+s('emil',"He's got a pistol, Professor."),
+s('veith',"Mine is finished. Yours still has a light in it. One is enough. We go back to the map, you and I. And this time I will not let you hold anything."),
+{c:[
+ {t:'Ask the watch one last question. "How does Konrad Veith die?"',set:{vw:1},r:F([
+   {spend:1},
+   s('sys',"> VEITH, KONRAD. BORN 2003. KILLED, STALINGRAD POCKET, 30 JANUARY 1943."),
+   n("The answers are always true. And once you've read one, nothing you do can change it. He knows that. He paid for it."),
+   n("He reads it upside down, across the wireless. I watch him look at the date."),
+   s('veith',"What time is it?"),
+   {fx:'boom'},
+   n("The shell comes through the roof as if it had been told where to go.")])},
+ {t:'Smash the watch.',set:{vs:1},r:F([
+   n("It takes three blows with the butt of a rifle. Every question I never asked goes out at once."),
+   s('veith',"Do you understand what you've done? There is no way back now. For either of us."),
+   s('junaid',"No. That's what it was like for everybody else."),
+   {fx:'boom'},
+   n("The next shell brings the roof down on his side of the room. He was still looking at the pieces.")])},
+ {t:'Look at Emil.',if:'emil>1',set:{ve:1},r:F([
+   s('emil',"Dr Veith. About that leave you owe me."),
+   {sfx:'shot'},
+   n("One shot, very loud, in a very small room. Emil puts the pistol down on the wireless as carefully as an egg."),
+   s('emil',"I'd like that not to be in the letter.")])}]},
 {fx:'boom'},
 {bg:'steppe',mus:'winter',cam:'drift'},
 {card:'2 February 1943'},
@@ -264,7 +322,7 @@ n("It ends the way I always knew it would. The quiet is so large that it has wea
 {if:'k_emil',then:n("Emil went back for the batteries. I had already read the line. I shouted anyway. You always shout anyway."),
  else:{if:'emil>1',then:F([n("At the crossroads the column goes left. I give Emil my coat, which fits him, and Vera's words, which might save him."),s('emil',"What do I tell them if they ask who I am?"),s('junaid',"Tell them what you saw. Start with \u201cDear Mama.\u201d"),{set:{emilL:1}}]),
  else:n("I lose Emil somewhere in the column, between one telegraph pole and the next. I look for him in every face for eleven kilometres.")}},
-n("I leave the road where the ice begins. I've got a notebook, a dead watch and somebody else's song. Behind me a very long line of men is walking into the white, and nobody is counting them, so I do."),
+n("I leave the road where the ice begins. I've got a notebook and somebody else's song. Behind me a very long line of men is walking into the white, and nobody is counting them, so I do."),
 {end:'auto'}
 ]);
 
@@ -292,10 +350,10 @@ s('junaid',"Karim. It's Karim. I was named after my grandfather.")
 ]);
 window.STORY=S;
 window.PEOPLE={
- junaid:{name:'Junaid',img:'junaid'},veith:{name:'Dr Konrad Veith',img:'veith'},hitler:{name:'Adolf Hitler'},emil:{name:'Emil Brandt',img:'emil'},vera:{name:'Vera Orlova',img:'vera'},shama:{name:'Shama',img:'shama'},
+ junaid:{name:'Junaid',img:'junaid'},veith:{name:'Dr Konrad Veith',img:'veith'},hitler:{name:'Adolf Hitler'},emil:{name:'Emil Brandt',img:'emil'},vera:{name:'Vera Orlova',img:'vera'},misha:{name:'Misha'},shama:{name:'Shama',img:'shama'},
  karim:{name:'Karim, on an old recording'},sys:{name:'CHRONOS'},girl:{name:'A schoolgirl'},teacher:{name:'Her teacher'}};
 window.ENDINGS={
- victory:{t:'The Victory',d:'You broke the Soviet Union. You were right about everything.',q:'Every branch of history has an archive. This is yours.'},
+ victory:{t:'The Victory',d:'You broke the Soviet Union. You were the seventh of you to do it.',q:'Every branch of history has an archive. This is yours.'},
  name:{t:'The Name',d:'You said it out loud, and a hungry boy in Barisal remembered.',q:'Not that Adolf. There was another one.'},
  silence:{t:'The Silence',d:'You left no name. Somebody was there. That was enough.',q:'Forty-one names, one song, no signature.'}};
 window.SONG=[
