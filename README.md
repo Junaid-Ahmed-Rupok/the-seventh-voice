@@ -2,11 +2,11 @@
 
 [![Title screen: two figures in a ruined, snowbound street](docs/title.jpg)](https://junaid-ahmed-rupok.github.io/the-seventh-voice/)
 
-A war game with a story, played in the browser: on foot, in a tank and in the air. Adolf Junaid, a mathematician from Dhaka in 2047, falls into 1942 knowing the one move that would break the Soviet Union. He is handed a rifle on his first day, taken to Hitler, disbelieved, and sent to Stalingrad. His oldest friend, Shama Braun, falls through after him and becomes a fighter pilot. Survive the battles. Then decide what to do with what you know.
+A war game with a story, played in the browser: on foot, in a tank and in the air. In 1943 a voice on the radio from Stalingrad saved a starving boy in Bengal, and gave its name: Adolf Junaid. In 2047 the boy's grandson carries that name. He and Shama Braun, whose great-grandfather flew for Hitler and never came back, build a machine to look into the past, and it takes them there. He arrives knowing the one move that would break the Soviet Union. He is handed a rifle on his first day, taken to Hitler, disbelieved, and sent to Stalingrad. Shama becomes a fighter pilot. Survive the battles. Decide what to do with what you know. Then fly home to 2047.
 
 **Play it:** https://junaid-ahmed-rupok.github.io/the-seventh-voice/
 
-About an hour and a quarter, eight battles, three endings. Best on a laptop with a mouse and headphones; touch controls work on phones held sideways. Bloody, and meant for adults.
+About an hour and a quarter, nine battles, three endings. Best on a laptop with a mouse and headphones; touch controls work on phones held sideways. Bloody, and meant for adults.
 
 ## Screenshots
 
@@ -59,15 +59,15 @@ Then open http://localhost:8000. Opening `index.html` directly won't work, becau
 - **Motion capture.** People walk, talk, listen and sit with captured movement, plus blinking and mouth shapes that follow the text.
 - **The lens.** `js/post.js` adds ambient occlusion, depth of field, bloom, a film tone curve, colour grading and grain.
 - **Battles.** `js/war*.js` is the combat engine: soldiers, tanks, guns, explosions and five ground battles, drawn with three.js. `js/war-jungle.js` grows the jungle.
-- **Aircraft.** `js/air.js` is the flying engine: flight, enemy pilots, bombs, rockets and flak. Three missions are in `js/air-missions.js`. The six aircraft are modelled and painted by the scripts in `render/air`.
-- **Sound.** `js/sound.js` creates the music and effects in the browser. 329 spoken lines and the battlefield shouts are recorded clips in `assets/voice`, played by `js/voice.js`, which also drives the actors' mouths. They are computer voices, made with the scripts in `render/voice`.
+- **Aircraft.** `js/air.js` is the flying engine: flight, enemy pilots, bombs, rockets and flak. Four missions are in `js/air-missions.js`. The six aircraft are modelled and painted by the scripts in `render/air`.
+- **Sound.** `js/sound.js` creates the music and effects in the browser. 351 spoken lines and the battlefield shouts are recorded clips in `assets/voice`, played by `js/voice.js`, which also drives the actors' mouths. They are computer voices, made with the scripts in `render/voice`.
 - **Script.** `js/story.js` holds the whole story. Edit the text there to change it.
 
 The tools that build the sets, people and maps are in `render/`. There is no server and no paid service. On a computer without WebGL 2, or with `?simple` added to the address, the game uses still pictures for the cutscenes.
 
 ## History
 
-The Soviet Union won at Stalingrad. In this game, the winter in which it loses is a "what if", and it is shown as a catastrophe. All characters except Hitler are invented, and so is his conversation with Junaid. He is only ever seen from behind. The bombing of Baku, the campaign in Bengal and Shama's flight never happened. The game contains no Nazi symbols: the aircraft carry plain crosses.
+The Soviet Union won at Stalingrad. In this game, the winter in which it loses is a "what if", and it is shown as a catastrophe. All characters except Hitler are invented, and so is his conversation with Junaid. He is named on screen but only ever seen from behind. The bombing of Baku, the campaign in Bengal and Shama's flight never happened. The game contains no Nazi symbols: the aircraft carry plain crosses.
 
 ## Credits
 
