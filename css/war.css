@@ -23,3 +23,6 @@
 .in-war #watch,.in-war #menuBtn{display:none}
 #wat{left:50%;top:19vh;transform:translateX(-50%);width:max-content;max-width:88vw;text-align:center;font-size:1.3em;background:rgba(6,7,8,.72);border-bottom:3px solid var(--ember);padding:.4em 1em .35em}#wat[hidden]{display:none}#wat b{color:var(--ember)}
 #wspl{inset:0;overflow:hidden}#wspl i{position:absolute;background:radial-gradient(ellipse at 45% 40%,rgba(58,4,3,.86),rgba(44,2,2,.78) 55%,rgba(30,0,0,.5) 72%,rgba(30,0,0,0) 78%);filter:blur(2.2px);mix-blend-mode:multiply;animation:wspl 3.2s forwards}@keyframes wspl{0%{transform:scale(.4)}4%{transform:none;opacity:1}55%{opacity:.85}100%{opacity:0;transform:translateY(26px)}}
+#ah{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#wammo .stk{display:block;opacity:.6;margin-top:.35em}#wammo .stk.on{opacity:1;color:#f0c060}
+#wtouch [data-t=strike]{right:120px;bottom:220px}#wtouch.air [data-t=nade]{right:120px;bottom:160px;background:rgba(226,112,58,.6)}#wtouch.air [data-t=duck]{right:196px;bottom:100px}

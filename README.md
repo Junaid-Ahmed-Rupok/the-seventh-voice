@@ -2,11 +2,11 @@
 
 [![Title screen: two figures in a ruined, snowbound street](docs/title.jpg)](https://junaid-ahmed-rupok.github.io/the-seventh-voice/)
 
-A first-person war game with a story, played in the browser. Adolf Junaid, a mathematician from Dhaka in 2047, falls into 1942 knowing the one move that would break the Soviet Union. He is handed a rifle on his first day, taken to Hitler, disbelieved, and sent to Stalingrad. Survive the battles. Then decide what to do with what you know.
+A war game with a story, played in the browser: on foot, in a tank and in the air. Adolf Junaid, a mathematician from Dhaka in 2047, falls into 1942 knowing the one move that would break the Soviet Union. He is handed a rifle on his first day, taken to Hitler, disbelieved, and sent to Stalingrad. His oldest friend, Shama Braun, falls through after him and becomes a fighter pilot. Survive the battles. Then decide what to do with what you know.
 
 **Play it:** https://junaid-ahmed-rupok.github.io/the-seventh-voice/
 
-About 45 minutes, four battles, three endings. Best on a laptop with a mouse and headphones; touch controls work on phones held sideways. Bloody, and meant for adults.
+About an hour and a quarter, eight battles, three endings. Best on a laptop with a mouse and headphones; touch controls work on phones held sideways. Bloody, and meant for adults.
 
 ## Screenshots
 
@@ -18,6 +18,8 @@ Everything below is drawn live in the browser.
 | ![Emil on a battlefield at dusk](docs/ridge.jpg)<br>**The Ridge.** After the attack. | ![Vera Orlova by candlelight in a cellar](docs/cellar.jpg)<br>**The cellar.** Vera and Misha. |
 | ![Soldiers in a railway compartment, villages burning outside](docs/train.jpg)<br>**The train.** East of the Don. | ![A column of prisoners walking through snow](docs/steppe.jpg)<br>**The end.** February 1943. |
 | ![Firing a machine gun at an attack](docs/mg.jpg)<br>**The machine gun.** | ![Street fighting in a ruined city](docs/street.jpg)<br>**The Street.** |
+| ![A fighter chasing an enemy over the Volga](docs/eagles.jpg)<br>**The Eagles.** Fly the fighter. | ![A dive bomber diving on a tank column](docs/stuka.jpg)<br>**The Dive.** Fly the Stuka. |
+| ![Flamethrower in thick jungle](docs/jungle.jpg)<br>**The Green Hell.** Jungle fighting in Bengal. | ![Shama Braun in front of her fighter](docs/airfield.jpg)<br>**The airfield.** Shama Braun. |
 | ![A Panzer IV in the snow](docs/tank.jpg)<br>**The Winter We Won.** Command a tank. | ![Dr Veith under a bunker lamp](docs/bunker.jpg)<br>**The bunker.** Dr Veith. |
 
 ## Controls
@@ -26,10 +28,14 @@ Everything below is drawn live in the browser.
 | --- | --- |
 | Move, run, crouch | W A S D, Shift, C |
 | Fire, aim | Left mouse, right mouse |
-| Reload, grenade, change gun | R, G, 1 2 3 or Q |
+| Reload, grenade, change gun | R, G, 1 to 5 or Q (3 anti-tank rifle, 4 flamethrower, 5 machine gun) |
+| Call dive bombers | V, when they are ready |
 | Man a gun, take ammunition | E |
 | Destroy a tank | 3 for the anti-tank rifle, hold right mouse to aim, left mouse to fire. Or press E at an anti-tank gun |
 | Tank | W S drive, A D turn, left mouse cannon, Space machine gun, right mouse sight |
+| Aircraft | Mouse steers, W S power, A D roll, left mouse guns, right mouse zoom or bomb sight |
+| Bombs and rockets | G |
+| Dive brakes, rear gun | E, C |
 | Menu | Esc |
 
 In the story, click or press Space to go on, and use the number keys to choose. Skip, or the Tab key, jumps to the next choice or battle.
@@ -52,15 +58,16 @@ Then open http://localhost:8000. Opening `index.html` directly won't work, becau
 - **Baked light.** Each room is modelled in Blender, and its light is path-traced once with Cycles and stored in a texture. Moving lamps, shadows and reflections are added live.
 - **Motion capture.** People walk, talk, listen and sit with captured movement, plus blinking and mouth shapes that follow the text.
 - **The lens.** `js/post.js` adds ambient occlusion, depth of field, bloom, a film tone curve, colour grading and grain.
-- **Battles.** `js/war*.js` is the combat engine: soldiers, tanks, guns, explosions and four battles, drawn with three.js.
-- **Sound.** `js/sound.js` creates the music and effects in the browser. 253 spoken lines and the battlefield shouts are recorded clips in `assets/voice`, played by `js/voice.js`, which also drives the actors' mouths. They are computer voices, made with the scripts in `render/voice`.
+- **Battles.** `js/war*.js` is the combat engine: soldiers, tanks, guns, explosions and five ground battles, drawn with three.js. `js/war-jungle.js` grows the jungle.
+- **Aircraft.** `js/air.js` is the flying engine: flight, enemy pilots, bombs, rockets and flak. Three missions are in `js/air-missions.js`. The six aircraft are modelled and painted by the scripts in `render/air`.
+- **Sound.** `js/sound.js` creates the music and effects in the browser. 329 spoken lines and the battlefield shouts are recorded clips in `assets/voice`, played by `js/voice.js`, which also drives the actors' mouths. They are computer voices, made with the scripts in `render/voice`.
 - **Script.** `js/story.js` holds the whole story. Edit the text there to change it.
 
 The tools that build the sets, people and maps are in `render/`. There is no server and no paid service. On a computer without WebGL 2, or with `?simple` added to the address, the game uses still pictures for the cutscenes.
 
 ## History
 
-The Soviet Union won at Stalingrad. In this game, the winter in which it loses is a "what if", and it is shown as a catastrophe. All characters except Hitler are invented, and so is his conversation with Junaid. He is only ever seen from behind. The game contains no Nazi symbols.
+The Soviet Union won at Stalingrad. In this game, the winter in which it loses is a "what if", and it is shown as a catastrophe. All characters except Hitler are invented, and so is his conversation with Junaid. He is only ever seen from behind. The bombing of Baku, the campaign in Bengal and Shama's flight never happened. The game contains no Nazi symbols: the aircraft carry plain crosses.
 
 ## Credits
 

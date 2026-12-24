@@ -37,7 +37,7 @@ def cloth_paint(im,nm,cfg):
     if cfg.get('jack'):
         s=np.clip((y-.30)/.012,0,1)*legs; o=o*(1-s[...,None])+np.array(cfg['boot'],'f4')*(f*(1+.12*big))[...,None]*s[...,None]
     dirt=np.clip(big*.5+.5*cv2.resize(r.normal(0,1,(150,150)).astype('f4'),(N,N),interpolation=cv2.INTER_CUBIC)-cfg.get('clean',.55),0,1)[...,None]*cfg.get('dirt',.5)*.45; o=o*(1-dirt)+np.array([.30,.25,.19],'f4')*dirt*f[...,None]*.9
-    o[boots]=(np.array(cfg['boot'],'f4')*np.clip(l/np.maximum(cv2.GaussianBlur(l,(0,0),60),.05),.45,1.7)[...,None])[boots]; hd=a*np.array([.93,.90,.88],'f4')*(1-.25*np.clip(big,0,1)[...,None]*cfg.get('dirt',.5)*2); o[hands]=hd[hands]
+    o[boots]=(np.array(cfg['boot'],'f4')*np.clip(l/np.maximum(cv2.GaussianBlur(l,(0,0),60),.05),.45,1.7)[...,None])[boots]; hd=a*np.array(cfg.get('skin',(.93,.90,.88)),'f4')*(1-.25*np.clip(big,0,1)[...,None]*cfg.get('dirt',.5)*2); o[hands]=hd[hands]
     return Image.fromarray((np.clip(o,0,1)*255).astype('u1'))
 def head_paint(im,cfg):
     a=np.asarray(im.convert('RGB').resize((2048,2048))).astype('f4')/255; N=2048; r=np.random.default_rng(3); g=cv2.resize(r.normal(0,1,(60,60)).astype('f4'),(N,N),interpolation=cv2.INTER_CUBIC); g2=cv2.resize(r.normal(0,1,(300,300)).astype('f4'),(N,N),interpolation=cv2.INTER_CUBIC); y,x=np.mgrid[0:N,0:N]/N; keep=((x<.2)&(y>.68))|((x<.36)&(y>.82)); k=cfg.get('grime',0)*(.16+.55*cv2.GaussianBlur(np.clip(g*.5+g2*.22+.1,0,1),(0,0),9)+.18*np.clip(g2*.5,0,1)); k[keep]=0
@@ -52,6 +52,9 @@ def plain(im,cfg):
     a=np.asarray(im.convert('RGB').resize((2048,2048))).astype('f4')/255; s=a.mean(2,keepdims=True); N=2048; y,x=np.mgrid[0:N,0:N]/N; hands=(y>.832)&((x<.255)|(x>.745)); 
     if cfg.get('noprint'): m=np.zeros((N,N),'u1'); m[int(.52*N):int(.70*N),int(.43*N):int(.57*N)]=1; a=cv2.inpaint((a[::4,::4]*255).astype('u1'),m[::4,::4],4,cv2.INPAINT_TELEA); a=cv2.resize(a,(N,N)).astype('f4')/255*(m[...,None])+np.asarray(im.convert('RGB').resize((N,N))).astype('f4')/255*(1-m[...,None]); s=a.mean(2,keepdims=True)
     o=s+(a-s)*cfg.get('sat',.6); o=np.clip(o*np.array(cfg.get('mul',(1,1,1)),'f4')+cfg.get('add',0),0,1); o[hands]=(a*np.array(cfg.get('skin',(.95,.92,.9)),'f4'))[hands]; return Image.fromarray((o*255).astype('u1'))
+def flier(im,cfg):
+    a=np.asarray(im.convert('RGB').resize((2048,2048))).astype('f4')/255; N=2048; y,x=np.mgrid[0:N,0:N]/N; l=a.mean(2); side=(x<.32)|(x>.68); hands=(y<.28)&((x<.19)|(x>.81)); neck=(y>.44)&(y<.535)&(x>.43)&(x<.57); pink=(y>.525)&(y<.64)&(x>.46)&(x<.54)&(a[...,0]>a[...,1]*1.7); legs=side&(y>.535)&(y<.876); boots=side&(y>=.876)
+    o=np.array([.30,.205,.135],'f4')*(np.clip(l/.13,.35,2.1)**1.15)[...,None]; o[legs]=(np.array([.33,.345,.33],'f4')*np.clip(l/.36,.4,1.5)[...,None])[legs]; o[boots]=(np.array([.10,.075,.055],'f4')*np.clip(l/.15,.4,1.9)[...,None])[boots]; o[pink]=(np.array([.72,.69,.60],'f4')*np.clip(l/.24,.5,1.25)[...,None])[pink]; k=hands|(neck&(l>.3)); o[k]=(a*np.array(cfg['skin'],'f4'))[k]; return Image.fromarray((np.clip(o,0,1)*255).astype('u1'))
 def officer(im,nm,cfg):
     a=np.asarray(im.convert('RGB').resize((2048,2048))).astype('f4')/255; N=2048; y,x=np.mgrid[0:N,0:N]/N; l=a.mean(2); sat=a.max(2)-a.min(2); hands=(y>.832)&((x<.255)|(x>.745)); gold=(sat>.16)&~hands; light=(l>.42)&~hands
     k=cv2.dilate((gold|light).astype('u1'),np.ones((9,9))); base=cv2.inpaint((a*255).astype('u1'),k,5,cv2.INPAINT_TELEA).astype('f4').mean(2)/255; n=np.asarray(nm.convert('RGB').resize((2048,2048))).astype('f4')/255; f=np.clip(base/.10,.55,1.6)*(1+.35*(n[...,1]-.5)*2); r=np.random.default_rng(1); w=cv2.GaussianBlur(r.normal(0,1,(N,N)).astype('f4'),(0,0),1.1)*2.2; f*=1+.05*w
@@ -61,7 +64,11 @@ def officer(im,nm,cfg):
 # ---- wardrobe ----
 FG=(.31,.322,.29); KH=(.52,.46,.32); BT=(.085,.07,.058)
 GER=dict(tunic=FG,trousers=(.30,.31,.285),boot=BT,jack=1,dirt=.55); SOV=dict(tunic=KH,trousers=(.47,.41,.29),boot=(.10,.085,.07),jack=1,dirt=.6); GEW=dict(GER,tunic=(.36,.37,.35),clean=.3); SOW=dict(SOV,tunic=(.42,.375,.29),clean=.3)
+JG=dict(tunic=(.27,.30,.17),trousers=(.25,.275,.165),boot=(.09,.07,.05),jack=0,dirt=.85,clean=.2,skin=(.60,.47,.38))
 W=dict(
+ shamaw=dict(body='Female_Adult_07',head='Female_Adult_07',paint=('flier',dict(skin=(.78,.66,.58))),hp=dict(sat=1.0,tint=(.80,.68,.60),eyes=1,grime=.12)),
+ ind=dict(body='Military_Male_05',head='Male_Adult_08',paint=('cloth',JG),hp=dict(grime=.5,tint=(.62,.545,.46),sat=.85,eyes=1),gear='ind'),
+ ind2=dict(body='Military_Male_05',head='Male_Adult_20',paint=('cloth',dict(JG,tunic=(.30,.315,.19))),hp=dict(grime=.55,tint=(.66,.58,.50),sat=.85,eyes=1),gear='ind'),
  ger=dict(body='Military_Male_05',head='Male_Adult_16',paint=('cloth',GER),hp=dict(grime=.55),gear='ger'),
  ger2=dict(body='Military_Male_05',head='Male_Adult_14',paint=('cloth',GER),hp=dict(grime=.6),gear='ger'),
  sov=dict(body='Military_Male_05',head='Male_Adult_08',paint=('cloth',SOV),hp=dict(grime=.6),gear='sov'),
@@ -102,14 +109,14 @@ def gear(kind,J,body):
             for i in range(24): a.cyl(P[i],P[(i+1)%24],.0009,(.12,.10,.07),1,5)
             a.cyl((c[0]+sg*.020,c[1],c[2]+.004),(sg*.073,c[1]+.075,c[2]+.006),.0009,(.12,.10,.07),1,5)
         a.cyl((-.012,J['LEye'][1]-.029,J['LEye'][2]+.004),(.012,J['LEye'][1]-.029,J['LEye'][2]+.004),.0009,(.12,.10,.07),1,5); S('Head'); return a,B
-    hel=dict(ger=(.215,.235,.21),gerw=(.60,.61,.62),emil=(.215,.235,.21),sov=(.25,.29,.17))
+    hel=dict(ger=(.215,.235,.21),gerw=(.60,.61,.62),emil=(.215,.235,.21),sov=(.25,.29,.17),ind=(.20,.22,.12))
     if kind=='sovw':
         fur=(.33,.27,.20); a.loft([ring(hc,r,r*1.17,hc[2]+z) for z,r in((-.012,.100),(-.018,.113),(.0,.121),(.035,.122),(.050,.110))],fur,0); a.loft([ring(hc,r,r*1.17,hc[2]+z) for z,r in((.04,.106),(.085,.101),(.112,.080),(.124,.04))],(.40,.36,.27),0)
         for sg in(-1,1): a.box((hc[0]+sg*.101,hc[1]+.005,hc[2]-.052),(.028,.105,.115),fur,0,.012)
         a.box((hc[0],hc[1]-.128,hc[2]+.012),(.15,.030,.062),fur,0,.013); S('Head')
     else:
-        g=t in('ger','emi','ger'); R=[(.124,-.004),(.121,.030),(.113,.060),(.098,.086),(.074,.105),(.042,.116),(.012,.119)]
-        rim=[(.151,-.056),(.146,-.047),(.133,-.030),(.126,-.014)] if g else [(.139,-.042),(.136,-.034),(.128,-.020)]
+        g=t in('ger','emi','ger'); R=[(.124,.014 if t=='ind' else -.004),(.121,.030),(.113,.060),(.098,.086),(.074,.105),(.042,.116),(.012,.119)]
+        rim=[(.151,-.056),(.146,-.047),(.133,-.030),(.126,-.014)] if g else [(.186,-.020),(.184,-.014),(.160,-.003),(.131,.004)] if t=='ind' else [(.139,-.042),(.136,-.034),(.128,-.020)]
         fr=.030 if g else .012; k=len(rim); sec=[ring(hc,r*.915,r*1.10,hc[2]+z,40,fr*(1-i/k)) for i,(r,z) in enumerate(rim)]+[ring(hc,r*.915,r*1.10,hc[2]+z,40) for r,z in R]
         a.loft(sec,hel[kind],1,False); a.loft([ring(hc,r*.915-.004,r*1.10-.004,hc[2]+z,40,fr*(1-i/k)) for i,(r,z) in enumerate(rim)]+[ring(hc,r*.915-.004,r*1.10-.004,hc[2]+z-.003,40) for r,z in R],(.06,.05,.045),0,False)
         jaw=J['MJaw']; ch=eye[2]-.105
@@ -156,7 +163,7 @@ def build(name,film=True):
             P[n]=o
         bpy.data.objects.remove(ar2)
     # trim caps off soldiers' own heads is not needed: heads come from civilians
-    kind,cfg=c['paint']; bi=tex(c['body'],'body'); bn=tex(c['body'],'body','normal'); img=dict(cloth=lambda:cloth_paint(bi,bn,cfg),plain=lambda:plain(bi,cfg),officer=lambda:officer(bi,bn,cfg))[kind](); hi=head_paint(tex(c['head'],'head'),c.get('hp',{}))
+    kind,cfg=c['paint']; bi=tex(c['body'],'body'); bn=tex(c['body'],'body','normal'); img=dict(cloth=lambda:cloth_paint(bi,bn,cfg),plain=lambda:plain(bi,cfg),flier=lambda:flier(bi,cfg),officer=lambda:officer(bi,bn,cfg))[kind](); hi=head_paint(tex(c['head'],'head'),c.get('hp',{}))
     if c['head'].startswith('Pilot'):
         q=np.asarray(hi).astype('f4')/255; y,x=np.mgrid[0:2048,0:2048]/2048; cap=(y>.70)&(x>.42); l=q.mean(2); s=q.max(2)-q.min(2); g=cv2.dilate(((s>.15)&cap).astype('u1'),np.ones((9,9))); q2=cv2.inpaint((q*255).astype('u1'),g,5,cv2.INPAINT_TELEA).astype('f4')/255; top=(y<.88)&cap&(x<.92); z=q2.mean(2); cc=np.array((.25,.27,.235),'f4')*np.clip(z/.09,.6,1.5)[...,None]; q2=np.where(cap[...,None],np.where((y<.865)[...,None],cc,q2),q); hi=Image.fromarray((np.clip(q2,0,1)*255).astype('u1'))
     ob=[]; o=P['body']; o.data.materials.clear(); o.data.materials.append(mat_tex(name+'_body',img,bn,.86)); o.name='body'; ob.append(o)

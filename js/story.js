@@ -6,7 +6,7 @@ const S={};
 S.prologue=F([
 {bg:'dhaka',mus:'rain',cam:'in',d:.1},
 {intro:'junaid',role:'Mathematician. Dhaka, 2047.',n:"My name is Adolf Junaid. I'm a mathematician, from Dhaka. I built a machine that answers one question: what if? And no, I wasn't named after him."},
-{intro:'shama',role:'Physicist. His oldest friend.',n:"This is Shama Braun. Her mother is from Dhaka, her father from Munich. She checks everything I build, and she is the only person I have never managed to lie to."},
+{intro:'shama',role:'Physicist and pilot. His oldest friend.',n:"This is Shama Braun. Her mother is from Dhaka, her father from Munich. She flies on Sundays, she checks everything I build, and she is the only person I have never managed to lie to."},
 {fx:'whiteout'},
 {ch:0,title:'The Ridge',sub:'The Don, August 1942'},
 {cine:1},{bg:'title',mus:'war',cam:'in',d:.1},
@@ -95,8 +95,33 @@ n("Something orange is moving along the horizon. Emil turns his face to the wall
  a:"BRANDT, EMIL. Signals. Missing, Stalingrad pocket, January 1943. No further record."}
 ]);
 
+S.sky=F([
+{ch:4,title:'The Eagles',sub:'An airfield west of Stalingrad, September 1942'},
+{bg:'airfield',mus:'war',cam:'in'},
+n("The train stops at an airfield, because the railway after it no longer exists."),
+s('shama',"You're late, Junaid."),
+n("I know that voice. It is a hundred and five years too early."),
+s('junaid',"Shama?"),
+s('shama',"The light took me a second after it took you. I came down in a field, next to a dead pilot and a working aeroplane. Which of those would you have chosen?"),
+n("She learned to fly at nineteen, over Bavaria. She has the name, she has the accent, and they have run out of pilots."),
+s('shama',"Dr Veith signed my papers. He didn't ask me a single question. Doesn't that frighten you?"),
+s('emil',"Is she your wife, Professor?"),
+s('shama',"I'm his error bar."),
+{c:[
+ {t:'"You should have stayed in Dhaka."',r:F([s('shama',"And let you do the arithmetic alone? The last time you did that, it cost an island.")])},
+ {t:'"Can you teach me to fly?"',set:{fly:1},r:F([s('shama',"You built a machine that bends time. This one only bends air. Sit down and don't touch the red one.")])}]},
+s('shama',"I didn't come to win their war. I came to take you home. Until I find out how, we stay useful. Useful people get fed."),
+s('shama',"Bombers for the city in one hour. We keep the fighters off them. Get in."),
+{battle:'eagles'},
+{bg:'airfield',mus:'winter',cam:'drift'},
+n("From up there it has no smell. That is how it's done, I think. You take away the smell."),
+s('shama',"Six hundred of these, on one Sunday in August. They aimed at the houses. It's in the book, Junaid. I used to skip that page."),
+n("She writes a number on the back of her glove, so that she won't be able to wash it off."),
+s('shama',"Go with Emil. I'll be above you. If you ever hear an engine and it's humming, that's me.")
+]);
+
 S.ch3=F([
-{ch:4,title:'The City',sub:'Stalingrad, October 1942'},
+{ch:5,title:'The City',sub:'Stalingrad, October 1942'},
 {bg:'ruins_day',mus:'war',cam:'in'},
 n("You smell it an hour before you see it."),
 s('emil',"There's a school at the end of this street. We've taken it four times. Bring grenades."),
@@ -131,7 +156,7 @@ n("\u201cDo not tell Veith about the bridge. I told him.\u201d Then my own initi
 ]);
 
 S.ch4=F([
-{ch:5,title:'The Map',sub:'Sixth Army sector, 18 November 1942'},
+{ch:6,title:'The Map',sub:'Sixth Army sector, 18 November 1942'},
 {bg:'bunker',mus:'dread',cam:'in'},
 s('veith',"You lived. I was sure you would. Now earn it. The army has said three more days for sixty days. How does it end?"),
 n("The page is folded inside my glove. They're all looking at the middle of the map. I pick up the chalk."),
@@ -148,10 +173,12 @@ n("CHRONOS doesn't show you a picture. It makes you live there."),
 ]);
 
 S.ch5=F([
-{ch:6,title:'The Winter We Won',sub:'What if'},
+{ch:7,title:'The Winter We Won',sub:'What if'},
 {bg:'bunker',mus:'dread',cam:'in'},
 s('junaid',"From the north, here, and the south, here. The nineteenth, at dawn. Move everything you have."),
-s('veith',"Then you'll want to be there. I've found you a tank."),
+s('veith',"Then you'll want to be there. First from above. After that, I've found you a tank."),
+s('shama',"I'll fly cover. Not for them. Somebody has to write down what this does."),
+{battle:'stuka'},
 {battle:'armour'},
 {bg:'after',mus:'victory',cam:'in'},
 n("By December there is no Don Front. The city falls on a Sunday. It burns for three days."),
@@ -159,9 +186,42 @@ s('emil',"They say you did this. The whole army's talking about it."),
 {c:[
  {t:'"I moved some arrows."',r:F([s('emil',"That's what Dr Veith said you'd say. He was so proud.")])},
  {t:'"How many, Emil?"',set:{asked:1},r:F([s('emil',"How many what?"),n("Then he understands. He looks at the fire.")])}]},
-n("Moscow in May. The Soviet Union ends on a Tuesday, in a railway car, with a borrowed pen. Everyone uses my first name now. They say it warmly."),
+n("Moscow in May. Everyone uses my first name now. They say it warmly.")
+]);
+
+S.world=F([
+{ch:8,title:'Where It Stops',sub:'What if. June 1943'},
+{bg:'airfield',mus:'dread',cam:'in'},
+s('veith',"They have one thing left, and it burns. The oil at Baku. Put it out, Herr Junaid. Or rather, don't."),
+s('shama',"I'll fly beside you. I want to see where it stops."),
+{battle:'heinkel'},
+{bg:'airfield',mus:'void',cam:'drift'},
+n("The Soviet Union ends on a Tuesday, in a railway car, with a borrowed pen."),
+s('shama',"They've printed new maps. Look at the next arrow."),
+n("It goes through Persia. It goes through Karachi. It stops, for now, at a river I learned to swim in."),
+s('veith',"India is hungry, and the British are tired. We'll be welcomed. And you two even speak the language."),
+s('shama',"Dhaka. You want us to bomb Dhaka."),
+s('veith',"Only the railway."),
+s('shama',"Of course. We'll go in the morning."),
+n("She isn't humming when she says it."),
+{fx:'dim'},
+{card:'The next morning, over the delta'},
+n("She waits until she can see the river. Then she turns round and flies straight at the bombers."),
+n("She gets four of them before our own fighters find her. I watch her go down into the green, east of Barisal, with the smoke drawn out behind her like a line under a sum."),
+s('emil',"The captain says leave her. I say there are five of us, and a path."),
+{battle:'jungle'},
+{bg:'greenhell',mus:'winter',cam:'in'},
+s('shama',"They were shouting in Bangla. Did you hear? \u201cMa.\u201d All of them. \u201cMa.\u201d"),
+n("I heard. I understood every word. That was the only thing that was different about this battle."),
+{if:'kills',then:n("{kills}. Some of them had my grandmother's accent.")},
+s('shama',"So this is where it stops. It doesn't. It goes all the way round until it gets to you."),
+{c:[
+ {t:'"I\'ll carry you out."',r:F([s('shama',"You'll carry me to them. No. Put me by the wing. It's the only thing here with a flower on it.")])},
+ {t:'"Tell me what to do."',r:F([s('shama',"You have never in your life asked me that. Go and look at what you won, Junaid. All of it. Somebody should.")])}]},
+n("She hums, so that I won't hear how bad it is. It's my tune. She stops a little before it gets light."),
+{fx:'heart'},
 {bg:'archive',mus:'archive',cam:'in'},
-{card:'Four months later'},
+{card:'That autumn'},
 s('veith',"You asked what happens next. Nobody asks that. Come, it's your work as much as anyone's."),
 {look:[
  {x:.75,y:.86,l:'The card box',d:["A punched card for each household. Column nine is a single hole: FEED, or DO NOT FEED."]},
@@ -195,10 +255,11 @@ n("Return, and I forget. That is how he keeps me. But the boy was holding the wa
 ]);
 
 S.ch6=F([
-{ch:7,title:'The Night Before',sub:'18 November 1942, 23:10'},
+{ch:9,title:'The Night Before',sub:'18 November 1942, 23:10'},
 {bg:'bunker',mus:'heart',cam:'in'},
 n("Chalk in my hand. The lamp hasn't finished swinging. Eleven seconds have passed."),
 s('veith',"You've gone grey, Herr Junaid. What did you see?"),
+n("Above the roof an engine goes over, low, on its way home. It's humming. She's alive. It hasn't happened."),
 n("I remember. All of it. The drawer. The seven dark marks. He has no questions left, and he doesn't know that I know."),
 n("He's right in front of me, and he's asking politely. For him, this is the last time too."),
 {c:[
@@ -212,7 +273,7 @@ s('junaid',"The north flank. And the south. Dawn."),
 {fx:'boom'},
 {bg:'after',mus:'void',cam:'drift'},
 n("It isn't mistaken."),
-n("You have seen this part already. It takes four months. Everyone is very kind to me."),
+n("You have seen this part already. It takes a year. Everyone is very kind to me."),
 {bg:'archive',mus:'archive',cam:'in'},
 n("On the last day I go down to the archive by myself and find the drawer. It isn't locked. Nobody imagined it would need to be."),
 n("ORLOVA, VERA. One child, not hers. Beside it, a seventh notebook. Mine."),
@@ -237,7 +298,7 @@ n("His face goes very still. Then he takes my chalk away, as if it were a weapon
 ]);
 
 S.pocket=F([
-{ch:8,title:'The Cauldron',sub:'January 1943'},
+{ch:10,title:'The Cauldron',sub:'January 1943'},
 {bg:'ruins_snow',mus:'winter',cam:'in'},
 n("On the twenty-third the hands closed. A quarter of a million men inside. Thirty degrees below. The bread is two slices, then one, then a rumour."),
 n("There was a seat for Dr Veith on a plane out. He gave it to a wounded colonel. Everyone called it noble. I know what he's really staying for. I keep my sleeve pulled down over it."),
@@ -269,6 +330,8 @@ s('emil',"One week of leave for every month you lived. That was the price. I nev
 s('emil',"Now. Everyone's listening to Berlin tonight. Keep them off me, Professor. One hour."),
 {battle:'cauldron'},
 {bg:'dugout',mus:'radio',cam:'in'},
+s('sysr',"Junaid, it's me. I have fuel for one more thing. I'm going south. A long way south. Somebody ought to be there to tell them about the rice."),
+n("She doesn't wait for an answer. She never could stand a long goodbye. The engine hums until I can't tell it from the wires."),
 n("Berlin is broadcasting speeches. For one hour every loudspeaker in the Reich is listening to itself."),
 s('emil',"So nobody's listening to us. I can give you the short wave. All of it. Who do you want?"),
 n("I think of a boy in Barisal, in a year when the boats have been taken and the rice is going. I know what's coming to him. It's written down. But he isn't. Not yet."),
@@ -340,7 +403,9 @@ n("In the corner, an old recording is playing. A man coughs, laughs, and speaks.
 {rec:'karim'},
 s('karim',"ওই আদল্ফ না রে। আরেকজন ছিল।"),
 s('karim',"Not that Adolf. There was another one. He sang to me on the radio when I was hungry. He told us to hide the rice. So when my grandson was born\u2026"),
-n("The girl looks at the portrait again, for rather longer this time.")
+n("The girl looks at the portrait again, for rather longer this time."),
+s('teacher',"My great-grandmother taught physics in Barisal. She had a pilot's jacket, and she hummed that tune until the day she died. She never would say where she'd learned it."),
+n("The teacher has her face.")
 ]);
 S.epi_quiet=F([
 {bg:'museum',mus:'song',cam:'in'},
@@ -349,13 +414,14 @@ n("A small exhibition on the second floor. Hardly anybody comes on weekdays."),
 n("Under the portrait the label says: UNKNOWN. Broadcast from the Stalingrad pocket, 30 January 1943. Forty-one names, one song, no signature."),
 s('girl',"Who was he?"),
 s('teacher',"Nobody knows. People wrote in from all over Bengal, afterwards. They only remembered the voice."),
+s('teacher',"My great-grandmother used to hum it. She taught physics in Barisal. She had a pilot's jacket, and she never would say where she got it."),
 n("At the back of the room a man with a thick fringe and a badly hemmed coat is reading the label for the third time. When the guard asks him his name, he thinks about it."),
 s('junaid',"Karim. It's Karim. I was named after my grandfather.")
 ]);
 window.STORY=S;
 window.PEOPLE={
  junaid:{name:'Adolf Junaid',img:'junaid'},veith:{name:'Dr Konrad Veith',img:'veith'},hitler:{name:'Adolf Hitler'},emil:{name:'Emil Brandt',img:'emil'},vera:{name:'Vera Orlova',img:'vera'},misha:{name:'Misha'},shama:{name:'Shama Braun',img:'shama'},
- karim:{name:'Karim, on an old recording'},sys:{name:'CHRONOS'},girl:{name:'A schoolgirl'},teacher:{name:'Her teacher'}};
+ karim:{name:'Karim, on an old recording'},sys:{name:'CHRONOS'},sysr:{name:'Shama Braun, on the radio'},girl:{name:'A schoolgirl'},teacher:{name:'Her teacher'}};
 window.ENDINGS={
  victory:{t:'The Victory',d:'You broke the Soviet Union. You were the seventh of you to do it.',q:'Every branch of history has an archive. This is yours.'},
  name:{t:'The Name',d:'You said it out loud, and a hungry boy in Barisal remembered.',q:'Not that Adolf. There was another one.'},
