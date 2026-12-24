@@ -45,14 +45,18 @@ def head_paint(im,cfg):
     c=np.where(keep[...,None],a,b)
     if cfg.get('dark'): e=np.hypot((x-.5)/.215,(y-.30)/.205); h=np.clip((e-1)/.1,0,1)*np.clip((.42-y)/.05,0,1); c=c*(1-.78*h[...,None])
     if cfg.get('black'): l=cv2.GaussianBlur(a.mean(2),(0,0),5); sk=(a[...,0]-a[...,2]); h=np.clip((.40-l)/.10,0,1)*(np.hypot((x-.5)/.19,(y-.33)/.20)>.62)*np.clip((.50-y)/.06,0,1); brow=0; c=c*(1-h[...,None])+np.array([.035,.030,.028],'f4')*(.6+a.mean(2)*1.6)[...,None]*h[...,None]
-    if cfg.get('eyes'): d=np.hypot(x-.2625,y-.93); i=np.clip((.034-d)/.004,0,1)[...,None]; c=c*(1-i)+c*np.array([.75,.48,.32],'f4')*i
+    if cfg.get('eyes'): d=np.hypot(x-.2637,y-.9325); w_=(np.clip((d-.0185)/.002,0,1)*np.clip((.052-d)/.014,0,1))[...,None]; c=c*(1-w_)+np.clip((c.mean(2,keepdims=True)*.72+c*.28)*1.22,0,.86)*w_; i=np.clip((.0190-d)/.0015,0,1)[...,None]; c=c*(1-i)+c*np.array([.75,.48,.32] if cfg['eyes']==1 else [.46,.30,.22],'f4')*i
+    if cfg.get('brow'):
+        l=cv2.GaussianBlur(a.mean(2),(0,0),3); k_=np.clip((cv2.GaussianBlur(l,(0,0),45)-l-.012)*13,0,1)*np.clip((np.minimum(y-.228,.261-y))/.010,0,1)*np.clip((np.minimum(x-.395,.605-x))/.012,0,1); k_=np.clip(cv2.GaussianBlur(cv2.dilate(k_.astype('f4'),np.ones((9,5))),(0,0),4)*.95,0,1); c=c*(1-.62*k_[...,None])+np.array([.05,.04,.035],'f4')*(.62*k_[...,None])
 
     if cfg.get('collar'): m=(y>.47)&~keep; lum=cv2.GaussianBlur(a.mean(2),(0,0),12); c=np.where((m&(a.max(2)-a.min(2)<.18))[...,None],np.array(cfg['collar'],'f4')*np.clip(lum/.5,.6,1.3)[...,None],c)
     return Image.fromarray((np.clip(c,0,1)*255).astype('u1'))
 def plain(im,cfg):
     a=np.asarray(im.convert('RGB').resize((2048,2048))).astype('f4')/255; s=a.mean(2,keepdims=True); N=2048; y,x=np.mgrid[0:N,0:N]/N; hands=(y>.832)&((x<.255)|(x>.745)); 
     if cfg.get('noprint'): m=np.zeros((N,N),'u1'); m[int(.52*N):int(.70*N),int(.43*N):int(.57*N)]=1; a=cv2.inpaint((a[::4,::4]*255).astype('u1'),m[::4,::4],4,cv2.INPAINT_TELEA); a=cv2.resize(a,(N,N)).astype('f4')/255*(m[...,None])+np.asarray(im.convert('RGB').resize((N,N))).astype('f4')/255*(1-m[...,None]); s=a.mean(2,keepdims=True)
-    o=s+(a-s)*cfg.get('sat',.6); o=np.clip(o*np.array(cfg.get('mul',(1,1,1)),'f4')+cfg.get('add',0),0,1); o[hands]=(a*np.array(cfg.get('skin',(.95,.92,.9)),'f4'))[hands]; return Image.fromarray((o*255).astype('u1'))
+    o=s+(a-s)*cfg.get('sat',.6); o=np.clip(o*np.array(cfg.get('mul',(1,1,1)),'f4')+cfg.get('add',0),0,1); o[hands]=(a*np.array(cfg.get('skin',(.95,.92,.9)),'f4'))[hands]
+    if cfg.get('shirt'): q=((a[...,2]-a[...,1])>.02)&(s[...,0]>.30)&~hands; q=cv2.GaussianBlur(q.astype('f4'),(0,0),3)[...,None]; o=o*(1-q)+np.clip(s*np.array([1.30,1.20,1.24],'f4'),0,.86)*q
+    return Image.fromarray((o*255).astype('u1'))
 def flier(im,cfg):
     a=np.asarray(im.convert('RGB').resize((2048,2048))).astype('f4')/255; N=2048; y,x=np.mgrid[0:N,0:N]/N; l=a.mean(2); side=(x<.32)|(x>.68); hands=(y<.28)&((x<.19)|(x>.81)); neck=(y>.44)&(y<.535)&(x>.43)&(x<.57); pink=(y>.525)&(y<.64)&(x>.46)&(x<.54)&(a[...,0]>a[...,1]*1.7); legs=side&(y>.535)&(y<.876); boots=side&(y>=.876)
     o=np.array([.30,.205,.135],'f4')*(np.clip(l/.13,.35,2.1)**1.15)[...,None]; o[legs]=(np.array([.33,.345,.33],'f4')*np.clip(l/.36,.4,1.5)[...,None])[legs]; o[boots]=(np.array([.10,.075,.055],'f4')*np.clip(l/.15,.4,1.9)[...,None])[boots]; o[pink]=(np.array([.72,.69,.60],'f4')*np.clip(l/.24,.5,1.25)[...,None])[pink]; k=hands|(neck&(l>.3)); o[k]=(a*np.array(cfg['skin'],'f4'))[k]; return Image.fromarray((np.clip(o,0,1)*255).astype('u1'))
@@ -65,12 +69,12 @@ def officer(im,nm,cfg):
 # ---- wardrobe ----
 FG=(.31,.322,.29); KH=(.52,.46,.32); BT=(.085,.07,.058)
 GER=dict(tunic=FG,trousers=(.30,.31,.285),boot=BT,jack=1,dirt=.55); SOV=dict(tunic=KH,trousers=(.47,.41,.29),boot=(.10,.085,.07),jack=1,dirt=.6); GEW=dict(GER,tunic=(.36,.37,.35),clean=.3); SOW=dict(SOV,tunic=(.42,.375,.29),clean=.3)
-JG=dict(tunic=(.27,.30,.17),trousers=(.25,.275,.165),boot=(.09,.07,.05),jack=0,dirt=.85,clean=.2,skin=(.60,.47,.38))
+JG=dict(tunic=(.27,.30,.17),trousers=(.25,.275,.165),boot=(.09,.07,.05),jack=0,dirt=.85,clean=.2,skin=(.86,.77,.67))
 W=dict(
- junaidv=dict(body='Business_Male_05',head='Male_Adult_20',paint=('plain',dict(sat=.25,mul=(.62,.63,.67),skin=(.70,.56,.46))),hp=dict(tint=(.73,.585,.485),eyes=1,sat=.95,black=1),gear='rect',nohair=1),
- shamaw=dict(body='Female_Adult_07',head='Female_Adult_07',paint=('flier',dict(skin=(.78,.66,.58))),hp=dict(sat=1.0,tint=(.80,.68,.60),eyes=1,grime=.12)),
- ind=dict(body='Military_Male_05',head='Male_Adult_08',paint=('cloth',JG),hp=dict(grime=.5,tint=(.62,.545,.46),sat=.85,eyes=1),gear='ind'),
- ind2=dict(body='Military_Male_05',head='Male_Adult_20',paint=('cloth',dict(JG,tunic=(.30,.315,.19))),hp=dict(grime=.55,tint=(.66,.58,.50),sat=.85,eyes=1),gear='ind'),
+ junaidv=dict(body='Business_Male_05',head='Male_Adult_20',paint=('plain',dict(sat=.25,mul=(.78,.79,.84),shirt=1,skin=(.93,.98,.98))),hp=dict(tint=(.88,.845,.745),eyes=2,sat=1.0,black=1,brow=1),gear='rect',nohair=1),
+ shamaw=dict(body='Female_Adult_07',head='Female_Adult_07',paint=('flier',dict(skin=(.95,.88,.81))),hp=dict(sat=1.0,tint=(.95,.90,.83),eyes=1,grime=.08)),
+ ind=dict(body='Military_Male_05',head='Male_Adult_08',paint=('cloth',JG),hp=dict(grime=.5,tint=(.88,.80,.70),sat=.85,eyes=1),gear='ind'),
+ ind2=dict(body='Military_Male_05',head='Male_Adult_20',paint=('cloth',dict(JG,tunic=(.30,.315,.19))),hp=dict(grime=.55,tint=(.92,.87,.78),sat=.85,eyes=1),gear='ind'),
  ger=dict(body='Military_Male_05',head='Male_Adult_16',paint=('cloth',GER),hp=dict(grime=.55),gear='ger'),
  ger2=dict(body='Military_Male_05',head='Male_Adult_14',paint=('cloth',GER),hp=dict(grime=.6),gear='ger'),
  sov=dict(body='Military_Male_05',head='Male_Adult_08',paint=('cloth',SOV),hp=dict(grime=.6),gear='sov'),
@@ -83,10 +87,10 @@ W=dict(
  off2=dict(body='Pilot_Male_02',head='Pilot_Male_02',paint=('officer',dict(tunic=(.25,.27,.235),trousers=(.22,.225,.21))),hp=dict(sat=.8),cap=None),
  him=dict(body='Pilot_Male_02',head='Male_Adult_20',paint=('officer',dict(tunic=(.31,.285,.235),trousers=(.06,.06,.06))),hp=dict(sat=.7)),
  vera=dict(body='Female_Adult_09',head='Female_Adult_09',paint=('plain',dict(sat=.5,mul=(.62,.56,.52))),hp=dict(sat=.8,grime=.25)),
- shama=dict(body='Female_Adult_07',head='Female_Adult_07',paint=('plain',dict(sat=.8,mul=(.7,.72,.8),skin=(.78,.66,.58))),hp=dict(sat=1.0,tint=(.80,.68,.60),eyes=1)),
- junaid=dict(body='Male_Adult_03',head='Male_Adult_20',paint=('plain',dict(sat=.4,mul=(.5,.52,.55),skin=(.78,.66,.58))),hp=dict(tint=(.80,.68,.60),eyes=1)),
- karim=dict(body='Male_Child_01',head='Male_Child_01',paint=('plain',dict(sat=.1,mul=(1.05,.95,.75),noprint=1,skin=(.70,.56,.47))),hp=dict(tint=(.70,.56,.47),sat=1.05,grime=.2,eyes=1)),
- girl=dict(body='Female_Child_02',head='Female_Child_02',paint=('plain',dict(sat=.5,mul=(.8,.8,.85),skin=(.74,.60,.51))),hp=dict(tint=(.74,.60,.51),eyes=1)),
+ shama=dict(body='Female_Adult_07',head='Female_Adult_07',paint=('plain',dict(sat=.8,mul=(.7,.72,.8),skin=(.95,.88,.81))),hp=dict(sat=1.0,tint=(.95,.90,.83),eyes=1)),
+ junaid=dict(body='Male_Adult_03',head='Male_Adult_20',paint=('plain',dict(sat=.4,mul=(.5,.52,.55),skin=(.93,.98,.98))),hp=dict(tint=(.88,.845,.745),eyes=1)),
+ karim=dict(body='Male_Child_01',head='Male_Child_01',paint=('plain',dict(sat=.1,mul=(1.05,.95,.75),noprint=1,skin=(.90,.82,.73))),hp=dict(tint=(.90,.82,.73),sat=1.0,grime=.2,eyes=1)),
+ girl=dict(body='Female_Child_02',head='Female_Child_02',paint=('plain',dict(sat=.5,mul=(.8,.8,.85),skin=(.92,.85,.77))),hp=dict(tint=(.92,.85,.77),eyes=1)),
  misha=dict(body='Male_Child_01',head='Male_Child_01',paint=('plain',dict(sat=.12,mul=(.72,.62,.50),noprint=1)),hp=dict(sat=.85,grime=.35)),
 )
 def flat(nm,n):
@@ -115,26 +119,30 @@ def gear(kind,J,body):
     if kind=='rect':   # rectangular black frames
         lr=[]
         for sg in(-1,1):
-            e=J['LEye'] if sg>0 else J['REye']; c=(e[0]+sg*.002,e[1]-.030,e[2]-.004); w,h=.0262,.0175; q=[(-w,h*.92),(-w*.8,h),(w*.8,h),(w,h*.92),(w*.95,-h*.6),(w*.72,-h),(-w*.72,-h),(-w*.95,-h*.6)]; P=[(c[0]+x,c[1]+.0035*abs(x*sg>0)*(x/w)**2,c[2]+z) for x,z in q]; lr.append(c)
-            for i in range(8): a.cyl(P[i],P[(i+1)%8],.0017,(.012,.012,.013),1,6)
-            a.cyl((c[0]+sg*w,c[1]+.0035,c[2]+h*.55),(sg*.074,c[1]+.030,c[2]+.007),.0017,(.012,.012,.013),1,6); a.cyl((sg*.074,c[1]+.030,c[2]+.007),(sg*.077,c[1]+.105,c[2]+.004),.0017,(.012,.012,.013),1,6)
-        a.cyl((lr[0][0]+.0262,lr[0][1],lr[0][2]+.006),(lr[1][0]-.0262,lr[1][1],lr[1][2]+.006),.0017,(.012,.012,.013),1,6)
+            e=J['LEye'] if sg>0 else J['REye']; c=(e[0]+sg*.002,e[1]-.0365,e[2]-.004); w,h=.0275,.0172; q=[(-w,h*.72),(-w*.90,h),(w*.90,h),(w,h*.72),(w*.955,-h*.62),(w*.80,-h),(-w*.80,-h),(-w*.955,-h*.62)]; P=[(c[0]+x,c[1]+.0035*abs(x*sg>0)*(x/w)**2,c[2]+z) for x,z in q]; lr.append(c)
+            for i in range(8): a.cyl(P[i],P[(i+1)%8],.00125,(.012,.012,.013),1,6)
+            a.cyl((c[0]+sg*w,c[1]+.0035,c[2]+h*.55),(sg*.074,c[1]+.030,c[2]+.007),.00125,(.012,.012,.013),1,6); a.cyl((sg*.074,c[1]+.030,c[2]+.007),(sg*.077,c[1]+.105,c[2]+.004),.00125,(.012,.012,.013),1,6)
+        a.cyl((lr[0][0]+.0275,lr[0][1],lr[0][2]+.006),(lr[1][0]-.0275,lr[1][1],lr[1][2]+.006),.00125,(.012,.012,.013),1,6)
         # thick black hair in locks, with a fringe that falls over the forehead
         r=np.random.default_rng(11); hv=HEADBV[0]; ct=Vector((0,eye[1]+.092,eye[2]+.030)); front=eye[1]
-        for i in range(1000):
-            u=i/1000; el=math.asin(1-u*1.02); az=i*2.39996; d=Vector((math.cos(az)*math.cos(el),math.sin(az)*math.cos(el),math.sin(el))); h=hv.ray_cast(ct+d*.4,-d)
+        NS=3400
+        for i in range(NS):
+            u=i/NS; el=math.asin(1-u*1.02); az=i*2.39996+r.normal(0,.02); d=Vector((math.cos(az)*math.cos(el),math.sin(az)*math.cos(el),math.sin(el))); h=hv.ray_cast(ct+d*.4,-d)
             if not h[0]: continue
-            p=h[0]; n=h[1] if h[1].dot(d)>0 else -h[1]; fr=-d.y; 
-            if p.z<eye[2]+.052 and fr>.35: continue            # forehead
-            if p.z<eye[2]+.012 and abs(d.x)>.6 and d.y<.25: continue   # temples and ears
-            if p.z<eye[2]-.045: continue
-            down=Vector((0,0,-1)); fw=Vector((.32+r.normal(0,.22),-1,0)).normalized(); top=max(0,d.z)
-            if fr>.15 or top>.72: g=(fw*(.9+.3*top)+down*(.25+.5*max(0,fr))+Vector((r.normal(0,.25),0,0)))
-            else: g=(down*1.0+Vector((d.x*.15+r.normal(0,.18),d.y*.25-.25,0)))
-            g-=n*g.dot(n); g.normalize(); L=(r.uniform(.050,.082) if fr>.15 or top>.72 else r.uniform(.028,.046)); w=r.uniform(.0062,.0098) if fr>.15 or top>.6 else r.uniform(.0036,.0068); lift=r.uniform(.006,.014) if top>.45 else r.uniform(.002,.005); s=n.cross(g).normalized(); k=r.uniform(.6,1.5); col=(.010*k,.0085*k,.008*k); q=p-n*.003; dr=(g+n*(lift*28)*.55).normalized(); sec=[]
-            for j in range(6):
-                t=j/5; wj=w*(1-t**2.2)*(.75+.5*math.sin(min(1,t*1.4)*math.pi))+.0004; nn=s.cross(dr).normalized(); sec.append([tuple(q+s*wj),tuple(q+nn*wj*.42),tuple(q-s*wj),tuple(q-nn*wj*.42)]); q=q+dr*(L/5)
-                hh=hv.find_nearest(q); off=(q-hh[0]).dot((q-ct).normalized()) if hh[0] else 1; dr=(dr+(-n*.20 if off>.008 else (q-ct).normalized()*.30)+down*(.13 if fr>.1 else .22)).normalized()
+            p=h[0]; n=h[1] if h[1].dot(d)>0 else -h[1]; fr=-d.y
+            if p.z<eye[2]+.060 and fr>.35: continue
+            if p.z<eye[2]+.012 and abs(d.x)>.6 and d.y<.25: continue
+            if p.z<eye[2]-.030: continue
+            top=max(0,d.z); crown=fr>.15 or top>.62; tuft=math.sin(d.x*19+d.y*7)*.5+math.sin(d.x*8-d.y*15+1.3)*.5  # neighbours share a direction
+            down=Vector((0,0,-1))
+            if crown: g=Vector((.75+.35*tuft+r.normal(0,.07),-1.0,0)).normalized()+down*(.15+.45*max(0,fr))
+            else: g=down+Vector((d.x*.10+r.normal(0,.06),d.y*.2-.30,0))
+            g-=n*g.dot(n); g.normalize()
+            L=(.054+.014*tuft+r.uniform(0,.012)) if crown else r.uniform(.020,.032); L*=.74 if fr>.5 else 1; L*=1 if not crown or abs(d.x)<.62 else .72; w=r.uniform(.0016,.0030) if crown else r.uniform(.0014,.0022)
+            lift=(.26+.20*tuft)*min(1,top*1.4) if crown else .0; k=r.uniform(.7,1.35); col=(.0135*k,.0108*k,.0095*k); s=n.cross(g).normalized(); q=p-n*.002; dr=(g+n*lift).normalized(); sec=[]
+            for j in range(5):
+                t=j/4; wj=w*(1-t**2.4)+.0003; nn=s.cross(dr).normalized(); sec.append([tuple(q+s*wj),tuple(q+nn*wj*.5),tuple(q-s*wj),tuple(q-nn*wj*.5)]); q=q+dr*(L/4)
+                hh=hv.find_nearest(q); off=(q-hh[0]).dot((q-ct).normalized()) if hh[0] else 1; dr=(dr+(-(q-ct).normalized()*.34 if off>.0035+.0125*top*(.7+.4*tuft) else (q-ct).normalized()*.20)+down*(.05+.10*(1-top))).normalized()
             a.loft(sec,col,0,False)
         S('Head'); return a,B
     hel=dict(ger=(.215,.235,.21),gerw=(.60,.61,.62),emil=(.215,.235,.21),sov=(.25,.29,.17),ind=(.20,.22,.12))
@@ -202,9 +210,9 @@ def build(name,film=True):
         if c.get('hair'): q=np.array(oi.convert('RGBA')).astype('f4'); l=q[...,:3].mean(2,keepdims=True); q[...,:3]=np.clip(l*np.array(c['hair']),0,255); oi=Image.fromarray(q.astype('u1'))
         o.data.materials.clear(); o.data.materials.append(mat_tex(name+'_hair',oi,None,.6,True)); o.name='hair'; ob.append(o)
     if c.get('nohair'):
-        h_=P['head']; ez=float((J['LEye'][2]+J['REye'][2])/2); wd=lambda z:1+.075*math.exp(-((z-(ez-.055))/.040)**2)
+        h_=P['head']; ez=float((J['LEye'][2]+J['REye'][2])/2); wd=lambda z:1+.155*math.exp(-((z-(ez-.066))/.048)**2)
         for vs in ([h_.data.vertices]+([kb.data for kb in h_.data.shape_keys.key_blocks] if h_.data.shape_keys else [])):
-            for v in vs: v.co.x*=wd(v.co.z)
+            for v in vs: v.co.x*=wd(v.co.z)*(1+.16*math.exp(-(v.co.x/.021)**4-((v.co.z-(ez-.043))/.013)**2))
     for o in ob:
         me=o.data; me.materials[0]; [setattr(p,'material_index',0) for p in me.polygons]; me.polygons.foreach_set('use_smooth',[True]*len(me.polygons))
         try:
