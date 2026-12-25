@@ -24,6 +24,7 @@ Everything below is drawn live in the browser.
 | ![Flamethrower in thick jungle](docs/jungle.jpg)<br>**The Green Hell.** Jungle fighting in Bengal. | ![Shama Braun in front of her fighter](docs/airfield.jpg)<br>**The airfield.** Shama Braun. |
 | ![Choosing a Heinkel bomber in the hangar](docs/hangar.jpg)<br>**Choose your aircraft.** | ![Adolf Junaid on the airfield at dusk](docs/junaid.jpg)<br>**Adolf Junaid.** |
 | ![Tanks race the train at dusk](docs/chase.jpg)<br>**The chase.** Fight from the gun wagon. | ![A snowbound street under fire](docs/rescue.jpg)<br>**The Last Street.** Get Karl Braun out. |
+| ![Adolf Junaid in six outfits](docs/wardrobe.jpg)<br>**Dressed for the mission.** Home, flying, the front, winter, jungle, and one suit. | ![A bunker lamp over Dr Veith](docs/bunker.jpg)<br>**Dr Veith.** |
 | ![A Panzer IV in the snow](docs/tank.jpg)<br>**The Winter We Won.** Command a tank. | ![Dr Veith under a bunker lamp](docs/bunker.jpg)<br>**The bunker.** Dr Veith. |
 
 ## Controls
@@ -65,7 +66,7 @@ Then open http://localhost:8000. Opening `index.html` directly won't work, becau
 - **The lens.** `js/post.js` adds ambient occlusion, depth of field, bloom, a film tone curve, colour grading and grain.
 - **Battles.** `js/war*.js` is the combat engine: soldiers, tanks, guns, explosions and seven ground battles, drawn with three.js. `js/war-chaos.js` runs the rest of the war around you: stray shells, tracers, falling walls, aircraft and men shouting. `js/war-jungle.js` grows the jungle. `js/war-train.js` builds the moving train.
 - **Aircraft.** `js/air.js` is the flying engine: flight, enemy pilots, bombs, rockets and flak. Four missions are in `js/air-missions.js`. The six aircraft are modelled and painted by the scripts in `render/air`.
-- **Sound.** `js/sound.js` creates the music and story effects in the browser. In battle, the guns, shells, aircraft, tanks, train, shouts and screams are cut from real recordings, including a Karabiner 98k, a Messerschmitt Bf 109 and a soldiers' medical exercise (`assets/sfx`, built by `render/sound`, played by `js/war-sound.js`). 433 spoken lines are clips in `assets/voice`, played by `js/voice.js`, which also drives the actors' mouths. Those are computer voices, made with the scripts in `render/voice`.
+- **Sound.** `js/sound.js` creates the music and story effects in the browser. In battle, the guns, shells, aircraft, tanks, train, shouts and screams are cut from real recordings, including a Karabiner 98k, a Messerschmitt Bf 109 and a soldiers' medical exercise (`assets/sfx`, built by `render/sound`, played by `js/war-sound.js`). 435 spoken lines are clips in `assets/voice`, played by `js/voice.js`, which also drives the actors' mouths. Those are computer voices, made with the scripts in `render/voice`.
 - **Script.** `js/story.js` holds the whole story. Edit the text there to change it.
 
 The tools that build the sets, people and maps are in `render/`. There is no server and no paid service. On a computer without WebGL 2, or with `?simple` added to the address, the game uses still pictures for the cutscenes.
