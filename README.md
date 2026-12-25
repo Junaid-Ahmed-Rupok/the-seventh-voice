@@ -21,7 +21,7 @@ Everything below is drawn live in the browser.
 | ![Soldiers on wooden benches in a moving railway carriage](docs/train.jpg)<br>**The train.** Walk through it to the gun wagon. | ![A column of prisoners walking through snow](docs/steppe.jpg)<br>**The end.** February 1943. |
 | ![Firing a machine gun at an attack](docs/mg.jpg)<br>**The machine gun.** | ![Street fighting in a ruined city](docs/street.jpg)<br>**The Street.** |
 | ![A fighter chasing an enemy over the Volga](docs/eagles.jpg)<br>**The Eagles.** Fly the fighter. | ![A dive bomber diving on a tank column](docs/stuka.jpg)<br>**The Dive.** Fly the Stuka. |
-| ![Flamethrower in thick jungle](docs/jungle.jpg)<br>**The Green Hell.** Jungle fighting in Bengal. | ![Shama Braun in front of her fighter](docs/airfield.jpg)<br>**The airfield.** Shama Braun. |
+| ![Flamethrower in thick jungle](docs/jungle.jpg)<br>**The Green Hell.** Barishal, the deadliest battle in the game. | ![Shama Braun in front of her fighter](docs/airfield.jpg)<br>**The airfield.** Shama Braun. |
 | ![Choosing a Heinkel bomber in the hangar](docs/hangar.jpg)<br>**Choose your aircraft.** | ![Adolf Junaid on the airfield at dusk](docs/junaid.jpg)<br>**Adolf Junaid.** |
 | ![Tanks race the train at dusk](docs/chase.jpg)<br>**The chase.** Fight from the gun wagon. | ![A snowbound street under fire](docs/rescue.jpg)<br>**The Last Street.** Get Karl Braun out. |
 | ![Adolf Junaid in six outfits](docs/wardrobe.jpg)<br>**Dressed for the mission.** Home, flying, the front, winter, jungle, and one suit. | ![A bunker lamp over Dr Veith](docs/bunker.jpg)<br>**Dr Veith.** |
@@ -39,9 +39,10 @@ Everything below is drawn live in the browser.
 | Destroy a tank | 3 for the anti-tank rifle, hold right mouse to aim, left mouse to fire. Or press E at an anti-tank gun |
 | Tank | W S drive, A D turn, left mouse cannon, Space machine gun, right mouse sight |
 | Choose an aircraft | Before each air battle, or **Aircraft** on the title screen: Messerschmitt Bf 109, Ju 87 Stuka, Heinkel He 111, or a captured Yak-1 or Il-2 |
-| Aircraft | Mouse steers, W S power, A D roll, left mouse guns, right mouse zoom or bomb sight |
-| Bombs and rockets | G |
-| Dive brakes, rear gun | E, C |
+| Aircraft | Mouse steers, A D roll, Q E rudder, V levels out |
+| Aircraft power | W S or the mouse wheel, Shift for boost, R for air brakes |
+| Aircraft weapons | Left mouse guns (no reloading, no overheating), right mouse zoom or bomb sight, G bombs and rockets, C rear gun |
+| Aircraft view and flying mode | F changes the view. X switches between easy flying and full control, where the mouse is the stick and you can fly loops and rolls |
 | Menu | Esc |
 
 In the story, click or press Space to go on, and use the number keys to choose. Skip, or the Tab key, jumps to the next choice or battle.
@@ -64,9 +65,9 @@ Then open http://localhost:8000. Opening `index.html` directly won't work, becau
 - **Baked light.** Each room is modelled in Blender, and its light is path-traced once with Cycles and stored in a texture. Moving lamps, shadows and reflections are added live.
 - **Motion capture.** People walk, talk, listen and sit with captured movement, plus blinking and mouth shapes that follow the text.
 - **The lens.** `js/post.js` adds ambient occlusion, depth of field, bloom, a film tone curve, colour grading and grain.
-- **Battles.** `js/war*.js` is the combat engine: soldiers, tanks, guns, explosions and seven ground battles, drawn with three.js. `js/war-chaos.js` runs the rest of the war around you: stray shells, tracers, falling walls, aircraft and men shouting. `js/war-jungle.js` grows the jungle. `js/war-train.js` builds the moving train.
+- **Battles.** `js/war*.js` is the combat engine: soldiers, tanks, guns, explosions and seven ground battles, drawn with three.js. `js/war-chaos.js` runs the rest of the war around you: stray shells, tracers, falling walls, aircraft and men shouting. `js/war-jungle.js` grows the jungle and brings it down again: mortars, snipers in the trees, burning huts, falling trunks. `js/war-train.js` builds the moving train.
 - **Aircraft.** `js/air.js` is the flying engine: flight, enemy pilots, bombs, rockets and flak. Four missions are in `js/air-missions.js`. The six aircraft are modelled and painted by the scripts in `render/air`.
-- **Sound.** `js/sound.js` creates the music and story effects in the browser. In battle, the guns, shells, aircraft, tanks, train, shouts and screams are cut from real recordings, including a Karabiner 98k, a Messerschmitt Bf 109 and a soldiers' medical exercise (`assets/sfx`, built by `render/sound`, played by `js/war-sound.js`). 435 spoken lines are clips in `assets/voice`, played by `js/voice.js`, which also drives the actors' mouths. Those are computer voices, made with the scripts in `render/voice`.
+- **Sound.** `js/sound.js` creates the music and story effects in the browser. In battle, the guns, shells, aircraft, tanks, train, shouts and screams are cut from real recordings, including a Karabiner 98k, a Messerschmitt Bf 109 and a soldiers' medical exercise (`assets/sfx`, built by `render/sound`, played by `js/war-sound.js`). 440 spoken lines are clips in `assets/voice`, played by `js/voice.js`, which also drives the actors' mouths. Those are computer voices, made with the scripts in `render/voice`.
 - **Script.** `js/story.js` holds the whole story. Edit the text there to change it.
 
 The tools that build the sets, people and maps are in `render/`. There is no server and no paid service. On a computer without WebGL 2, or with `?simple` added to the address, the game uses still pictures for the cutscenes.
